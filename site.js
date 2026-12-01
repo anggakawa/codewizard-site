@@ -26,6 +26,11 @@
       visual.className = "grafik";
       visual.setAttribute("aria-hidden", "true");
       article.appendChild(visual);
+    } else if (product.visual === "tape") {
+      var tape = document.createElement("canvas");
+      tape.className = "pita";
+      tape.setAttribute("aria-hidden", "true");
+      article.appendChild(tape);
     }
 
     var body = document.createElement("div");

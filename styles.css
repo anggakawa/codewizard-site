@@ -494,7 +494,8 @@ html:not(.js) .jejak {
 }
 
 /* A product's own moving picture, across the top of its row (chart.js). */
-.grafik {
+.grafik,
+.pita {
   grid-column: 1 / -1;
   display: block;
   width: 100%;
@@ -867,6 +868,7 @@ html:not(.js) .jejak {
 
   .bola,
   .grafik,
+  .pita,
   .jejak,
   .lewati {
     display: none;
