@@ -10,7 +10,7 @@ Sistem visualnya — warna, huruf, jarak, radius, dan gerak — ada di `DESIGN.m
 
 ## Menambah produk
 
-Daftar produk ada di `products.js`. Saat ini isinya hanya Chartwizard.
+Daftar produk ada di `products.js`. Saat ini isinya Chartwizard dan Running Trade Radar.
 
 1. Tambah objek baru di array.
 2. Salin pola `<article class="produk">` di `index.html` supaya pengunjung tanpa JavaScript melihat produk yang sama.
