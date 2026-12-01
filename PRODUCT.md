@@ -16,7 +16,7 @@ People arriving at codewizard.id to find which apps the studio makes and where e
 
 ## Product Purpose
 
-Codewizard is a small product studio and the home of several apps. This site is the umbrella landing page at the apex domain codewizard.id. Each product lives on its own subdomain, `<product>.codewizard.id`. Success means a visitor understands the studio, can open Chartwizard, and a maintainer can add the next product from one data list.
+Codewizard is a small product studio and the home of several apps. This site is the umbrella landing page at the apex domain codewizard.id. Each product lives on its own subdomain, `<product>.codewizard.id`. Success means a visitor understands the studio, can open each product, and a maintainer can add the next product from one data list.
 
 ## Positioning
 
@@ -31,7 +31,8 @@ Visitors open the apex domain in a browser, on a phone or a laptop, often in ord
 - Bahasa Indonesia is the page language. An English toggle was optional and is skipped so the page stays uncluttered.
 - Products render from one list (`products.js`). A no-JS fallback repeats those same entries in the HTML.
 - The first product is Chartwizard: a Windows desktop app for charting and screening IDX/BEI stocks, with pattern scanning, screeners, and sector analysis. Pro is about Rp19rb/month or Rp150rb/year, sold via Lynk; the owner asked (2026-10-29) to keep plan and prices off this page, so the card shows platform and market only. The card links to https://chart.codewizard.id.
-- The live list is Chartwizard only. A `segera` status still renders a row without a link if one is added later. There is no coming-soon slot on the page right now.
+- The second product is Running Trade Radar: a Chrome extension that reads Stockbit's Running Trade in the visitor's own tab and flags notable tape activity, with session recording and replay. Added 2026-12-01 at the owner's request. The card says it is not affiliated with Stockbit, shows platform and market only, and links to https://traderadar.codewizard.id. It has no visual yet.
+- The live list is Chartwizard, then Running Trade Radar. A `segera` status still renders a row without a link if one is added later. There is no coming-soon slot on the page right now.
 - `CNAME` contains exactly `codewizard.id`. A designed `404.html` is required.
 - Do not change anything related to chart.codewizard.id or the repository anggakawa/chartwizard-releases. Do not invent customers, testimonials, benchmarks, or features beyond the brief.
 - No contact section for now. The footer is the copyright line only.

@@ -18,4 +18,17 @@ window.CODEWIZARD_PRODUCTS = [
     cta: "Buka Chartwizard",
     domain: "chart.codewizard.id",
   },
+  {
+    name: "Running Trade Radar",
+    status: "tersedia",
+    summary:
+      "Ekstensi Chrome yang membaca Running Trade di tab Stockbit Anda dan memberi tanda saat ada aktivitas menonjol, seperti transaksi besar atau arus beli dan jual yang beruntun. Sesi bisa direkam lalu diputar ulang. Tidak berafiliasi dengan Stockbit.",
+    specs: [
+      { label: "Platform", value: "Chrome" },
+      { label: "Pasar", value: "IDX/BEI" },
+    ],
+    href: "https://traderadar.codewizard.id",
+    cta: "Buka Running Trade Radar",
+    domain: "traderadar.codewizard.id",
+  },
 ];
