@@ -100,7 +100,7 @@ components:
 
 The first screen is almost white, with the faintest warmth. Codewizard’s name sits in soft black on the left. Under it, one sentence, then a word that leaves and the next word arrives: build, deploy, make it happen. On the right, a sphere of evenly spaced points and links turns, drawn in the same soft black, with a little blur. Small square specks drift through the hero.
 
-The product list continues on the same paper. Chartwizard and Running Trade Radar are the published entries: each has platform, market, and the link to its subdomain, in the same block. Only the Chartwizard row has a visual. Plan and prices are left to the product’s own site. The footer is one copyright line. There is no contact block yet.
+The product list continues on the same paper. Chartwizard and Running Trade Radar are the published entries: each has platform, market, and the link to its subdomain, in the same block. Each row opens with its own monochrome band: candles for Chartwizard, the tape for Running Trade Radar. Plan and prices are left to the product’s own site. The footer is one copyright line. There is no contact block yet.
 
 The palette is paper, ink, and gray. Corners stay square. Instrument Sans does every job.
 
@@ -214,6 +214,10 @@ A canvas behind the hero. Points sit evenly on a tilted sphere (a Fibonacci spir
 ### Chart band
 
 The Chartwizard row opens with a canvas across both columns (`chart.js`), the globe’s idea told as a chart. When the row scrolls in, dust gathers into candlesticks, then a seven-candle moving average draws out from the left. Rising candles are hollow and falling candles solid, so one ink is enough. The tape then slides left and new candles enter on the right. Every few seconds a scan line sweeps across; where a candle is the low or high of the five on each side, it leaves corner brackets around five candles and a small square at the turn, then fades. At most three brackets show at once. A mouse over the row draws a dashed crosshair that snaps to a candle. The data is a seeded random walk: no prices, no axis labels, nothing that reads as a capture of the app. It pauses off-screen and when the tab is hidden; reduced motion draws one still, assembled frame.
+
+### Tape band
+
+The Running Trade Radar row opens with a canvas across both columns (`radar.js`), the same paper and ink as the chart band. Dust gathers into the tape on arrival. Each print is a hairline from a midline: a buy rises to a hollow square head, a sell drops to a solid one, and the length follows its size. Prints land at a faint "now" hairline just inside the right fade, grow out of the midline, and slide left at about 26px/s, in bursts and pauses. A lighter line carries the running net flow, faded at both ends. A large print is drawn heavier and sends out two rings that fade within about 1.5s (at most three at once). When four prints in a row land on one side, corner brackets close around the run with a small square on its outer edge (at most two at once). Seeded, so it opens the same way on every visit: no tickers, no prices, nothing that reads as a capture of the app. It pauses off-screen and when the tab is hidden; reduced motion draws one still frame. Hidden in print.
 
 ### Specification list
 

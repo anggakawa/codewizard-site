@@ -2,7 +2,8 @@
    Tambah objek di array ini, lalu salin kartu yang sama ke index.html
    supaya halaman tetap utuh tanpa JavaScript.
    status "segera" menggambar baris tanpa tautan, bila suatu saat ada slot kosong.
-   visual "chart" menambah grafik lilin bergerak di atas baris (chart.js). */
+   visual "chart" menambah grafik lilin bergerak di atas baris (chart.js).
+   visual "tape" menambah pita transaksi bergerak di atas baris (radar.js). */
 window.CODEWIZARD_PRODUCTS = [
   {
     name: "Chartwizard",
@@ -27,6 +28,7 @@ window.CODEWIZARD_PRODUCTS = [
       { label: "Platform", value: "Chrome" },
       { label: "Pasar", value: "IDX/BEI" },
     ],
+    visual: "tape",
     href: "https://traderadar.codewizard.id",
     cta: "Buka Running Trade Radar",
     domain: "traderadar.codewizard.id",
