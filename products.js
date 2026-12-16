@@ -9,7 +9,7 @@ window.CODEWIZARD_PRODUCTS = [
     name: "Chartwizard",
     status: "tersedia",
     summary:
-      "Aplikasi desktop untuk membuat grafik dan menyaring saham di Bursa Efek Indonesia (IDX/BEI). Ada pemindaian pola, screener, dan analisis sektor.",
+      "Aplikasi desktop open source untuk charting, scanner pola, screener, dan analisis sektor saham di Bursa Efek Indonesia (IDX/BEI). Tersedia untuk Windows, dengan add-on Pro Research untuk backtest.",
     specs: [
       { label: "Platform", value: "Windows" },
       { label: "Pasar", value: "IDX/BEI" },

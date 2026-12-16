@@ -30,7 +30,7 @@ Visitors open the apex domain in a browser, on a phone or a laptop, often in ord
 
 - Bahasa Indonesia is the page language. An English toggle was optional and is skipped so the page stays uncluttered.
 - Products render from one list (`products.js`). A no-JS fallback repeats those same entries in the HTML.
-- The first product is Chartwizard: a Windows desktop app for charting and screening IDX/BEI stocks, with pattern scanning, screeners, and sector analysis. Pro is about Rp19rb/month or Rp150rb/year, sold via Lynk; the owner asked (2026-10-29) to keep plan and prices off this page, so the card shows platform and market only. The card links to https://chart.codewizard.id.
+- The first product is Chartwizard: an open-source Windows desktop app for charting, pattern scanning, screening, and sector analysis of IDX/BEI stocks, with a Pro Research add-on for backtesting. Pro is sold via Lynk; the owner asked (2026-10-29) to keep plan and prices off this page, so the card shows platform and market only. The card links to https://chart.codewizard.id.
 - The second product is Running Trade Radar: a Chrome extension that reads Stockbit's Running Trade in the visitor's own tab and flags notable tape activity, with session recording and replay. Added 2026-12-01 at the owner's request. The card says it is not affiliated with Stockbit, shows platform and market only, and links to https://traderadar.codewizard.id. Its row opens with a moving tape band (`radar.js`), added 2026-12-01 at the owner's request.
 - The live list is Chartwizard, then Running Trade Radar. A `segera` status still renders a row without a link if one is added later. There is no coming-soon slot on the page right now.
 - `CNAME` contains exactly `codewizard.id`. A designed `404.html` is required.
@@ -42,7 +42,7 @@ Visitors open the apex domain in a browser, on a phone or a laptop, often in ord
 
 - The name is Codewizard, one word. Do not restyle it as “Code Wizard” or reuse names, logos, or taglines from codewizard.com or codewiz.com.
 - Visual direction, revised by the owner: almost-white paper (lightened from gray on 2026-10-29), a soft black wireframe globe with a little blur and pixel dust, then the product list. The hero line is “A small studio where we…” with build, deploy, and make it happen swapping one at a time. Black, white, and gray only. No contact section yet. Recorded in `DESIGN.md` and `styles.css`.
-- Proper title, description, and Open Graph tags. A simple original favicon.
+- Proper title, description, robots meta, and Open Graph/Twitter tags. JSON-LD describes Codewizard, the website, and both products; `robots.txt`, `sitemap.xml`, and `llms.txt` keep the site discoverable. A simple original favicon.
 - Footer: copyright Codewizard only, until a contact block is requested.
 - The visual system is recorded in `DESIGN.md` and applied through custom properties in `styles.css`. Normative values live in those two files and must stay in step.
 

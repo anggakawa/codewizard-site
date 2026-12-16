@@ -44,6 +44,9 @@ Tambahkan `visual: "chart"` bila baris itu memakai grafik lilin bergerak dari `c
 - `radar.js` — pita transaksi di baris Running Trade Radar. Berhenti saat keluar layar, saat tab disembunyikan, dan saat pengunjung meminta gerak dikurangi
 - `globe.js` — bola garis di hero. Berhenti saat tab disembunyikan, saat keluar layar, dan saat pengunjung meminta gerak dikurangi
 - `404.html` — halaman tidak ditemukan
+- `robots.txt` — mengizinkan perayapan dan menunjuk ke sitemap
+- `sitemap.xml` — daftar URL yang boleh diindeks
+- `llms.txt` — ringkasan situs dan produk untuk agen AI
 - `products.js` — satu-satunya daftar produk untuk peramban yang menjalankan skrip
 - `site.js` — menggambar kartu dari daftar itu
 - `styles.css`, `fonts/` — tampilan; huruf Instrument Sans berlisensi OFL (`fonts/OFL.txt`)

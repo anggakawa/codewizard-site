@@ -1,0 +1,27 @@
+# Codewizard
+
+> Codewizard (codewizard.id) adalah studio produk independen asal Indonesia yang membangun aplikasi untuk pasar saham Bursa Efek Indonesia (IDX/BEI): Chartwizard dan Running Trade Radar.
+
+Codewizard membuat dan merilis kedua produk di bawah ini. Setiap produk punya situs sendiri di subdomain `codewizard.id`. Codewizard tidak berafiliasi dengan CODE WIZARD INC (codewizard.com) atau Code Wiz (codewiz.com).
+
+## Produk
+
+- [Chartwizard](https://chart.codewizard.id/): aplikasi desktop open source (Apache-2.0) untuk charting, scanner pola, screener, dan analisis sektor saham IDX/BEI. Tersedia untuk Windows 10/11 64-bit dan macOS Apple Silicon (Beta). Inti aplikasinya gratis; add-on Pro Research menambahkan backtest pola, uji strategi, scanner intraday 1h/4h, dan kolom Record di Scanner. Data pasar diunduh langsung ke PC pengguna dari provider pilihan mereka (EODHD, Yahoo Finance, Arthara, atau Invezgo). Kode sumber: https://github.com/anggakawa/chartwizard
+- [Running Trade Radar](https://traderadar.codewizard.id/): ekstensi Chrome untuk membaca Running Trade dan Orderbook di tab Stockbit pengguna, dengan penanda aktivitas menonjol, Trade Mode 1-detik, Position Guard, scanner akumulasi, serta rekam dan putar ulang sesi. Bukan produk resmi dan tidak berafiliasi dengan Stockbit.
+
+## Halaman penting
+
+- [Beranda Chartwizard (Indonesia)](https://chart.codewizard.id/): fitur, harga, provider data, MCP, cara pasang, dan FAQ.
+- [Chartwizard in English](https://chart.codewizard.id/en/): features, pricing, data providers, MCP, install, and FAQ.
+- [Panduan Chartwizard](https://chart.codewizard.id/TUTORIALS-ID.html): panduan pemakaian lengkap dalam Bahasa Indonesia.
+- [Chartwizard tutorials](https://chart.codewizard.id/TUTORIALS.html): full walkthrough in English.
+- [Cara mengaktifkan Chartwizard Pro](https://chart.codewizard.id/ACTIVATE-PRO.html): aktivasi lisensi lewat Lynk.id atau QRIS.
+- [Kontak Codewizard](https://chart.codewizard.id/kontak/): dukungan produk, aktivasi, pembayaran, dan refund.
+
+## Fakta singkat
+
+- Nama resmi: Chartwizard (satu kata) dan Running Trade Radar.
+- Studio: Codewizard, Indonesia.
+- Bahasa: Indonesia (utama) dan Inggris.
+- Chartwizard punya inti open source gratis; add-on Pro Research berbayar menambahkan backtest dan fitur riset lain. Harga dan paket terbaru ada di https://chart.codewizard.id/#pricing.
+- Chartwizard adalah perangkat lunak charting dan riset teknikal, bukan nasihat investasi. Running Trade Radar tidak berafiliasi dengan Stockbit.

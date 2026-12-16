@@ -3,25 +3,29 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Codewizard — Studio produk</title>
-    <meta name="description" content="Codewizard. A small studio where we build, deploy, and make it happen. Chartwizard (grafik dan penyaring saham IDX/BEI untuk Windows) dan Running Trade Radar (ekstensi Chrome untuk membaca Running Trade Stockbit).">
+    <title>Codewizard — Chartwizard &amp; Running Trade Radar untuk Saham IDX</title>
+    <meta name="description" content="Codewizard membuat Chartwizard, aplikasi desktop open source untuk charting, scanner pola, dan screener saham IDX/BEI, serta Running Trade Radar, ekstensi Chrome untuk Running Trade Stockbit.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://codewizard.id/">
     <meta name="theme-color" content="#fcfcfb">
     <meta name="color-scheme" content="light">
     <meta property="og:site_name" content="Codewizard">
-    <meta property="og:title" content="Codewizard — Studio produk">
-    <meta property="og:description" content="A small studio where we build, deploy, and make it happen. Chartwizard dan Running Trade Radar.">
+    <meta property="og:title" content="Codewizard — Chartwizard &amp; Running Trade Radar untuk Saham IDX">
+    <meta property="og:description" content="Codewizard membuat Chartwizard, aplikasi desktop open source untuk charting, scanner pola, dan screener saham IDX/BEI, serta Running Trade Radar, ekstensi Chrome untuk Running Trade Stockbit.">
     <meta property="og:url" content="https://codewizard.id/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="id_ID">
     <meta property="og:image" content="https://codewizard.id/og.png">
+    <meta property="og:image:secure_url" content="https://codewizard.id/og.png">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Codewizard: lambang lingkaran bergaris gelombang Sasirangan, di samping nama studio.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Codewizard — Studio produk">
-    <meta name="twitter:description" content="A small studio where we build, deploy, and make it happen. Chartwizard dan Running Trade Radar.">
+    <meta name="twitter:title" content="Codewizard — Chartwizard &amp; Running Trade Radar untuk Saham IDX">
+    <meta name="twitter:description" content="Codewizard membuat Chartwizard, aplikasi desktop open source untuk charting, scanner pola, dan screener saham IDX/BEI, serta Running Trade Radar, ekstensi Chrome untuk Running Trade Stockbit.">
     <meta name="twitter:image" content="https://codewizard.id/og.png">
+    <meta name="twitter:image:alt" content="Codewizard: lambang lingkaran bergaris gelombang Sasirangan, di samping nama studio.">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -32,10 +36,85 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Codewizard",
-        "url": "https://codewizard.id/",
-        "description": "Studio produk kecil. Setiap aplikasi tinggal di subdomainnya sendiri."
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://codewizard.id/#organization",
+            "name": "Codewizard",
+            "url": "https://codewizard.id/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://codewizard.id/apple-touch-icon.png",
+              "width": 180,
+              "height": 180
+            },
+            "description": "Studio produk independen asal Indonesia yang membangun aplikasi untuk pasar saham IDX/BEI: Chartwizard dan Running Trade Radar."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://codewizard.id/#website",
+            "url": "https://codewizard.id/",
+            "name": "Codewizard",
+            "description": "Studio produk independen asal Indonesia yang membangun aplikasi untuk pasar saham IDX/BEI: Chartwizard dan Running Trade Radar.",
+            "inLanguage": "id-ID",
+            "publisher": { "@id": "https://codewizard.id/#organization" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://codewizard.id/#webpage",
+            "url": "https://codewizard.id/",
+            "name": "Codewizard — Chartwizard & Running Trade Radar untuk Saham IDX",
+            "description": "Codewizard membuat Chartwizard, aplikasi desktop open source untuk charting, scanner pola, dan screener saham IDX/BEI, serta Running Trade Radar, ekstensi Chrome untuk Running Trade Stockbit.",
+            "inLanguage": "id-ID",
+            "isPartOf": { "@id": "https://codewizard.id/#website" },
+            "about": { "@id": "https://codewizard.id/#organization" },
+            "publisher": { "@id": "https://codewizard.id/#organization" },
+            "mainEntity": { "@id": "https://codewizard.id/#products" },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://codewizard.id/og.png",
+              "width": 1200,
+              "height": 630
+            }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://codewizard.id/#products",
+            "name": "Produk Codewizard",
+            "numberOfItems": 2,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "@id": "https://chart.codewizard.id/#software",
+                  "name": "Chartwizard",
+                  "url": "https://chart.codewizard.id/",
+                  "description": "Aplikasi desktop open source untuk charting, scanner pola, screener, dan analisis sektor saham di Bursa Efek Indonesia (IDX/BEI). Tersedia untuk Windows, dengan add-on Pro Research untuk backtest.",
+                  "applicationCategory": "FinanceApplication",
+                  "operatingSystem": "Windows 10, Windows 11, macOS (Apple Silicon, Beta)",
+                  "sameAs": ["https://github.com/anggakawa/chartwizard"],
+                  "publisher": { "@id": "https://codewizard.id/#organization" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "@id": "https://traderadar.codewizard.id/#software",
+                  "name": "Running Trade Radar",
+                  "url": "https://traderadar.codewizard.id/",
+                  "description": "Ekstensi Chrome yang membaca Running Trade di tab Stockbit dan memberi tanda saat ada aktivitas menonjol, seperti transaksi besar atau arus beli dan jual beruntun. Sesi bisa direkam lalu diputar ulang. Tidak berafiliasi dengan Stockbit.",
+                  "applicationCategory": "FinanceApplication",
+                  "operatingSystem": "Google Chrome",
+                  "publisher": { "@id": "https://codewizard.id/#organization" }
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
   </head>
@@ -69,7 +148,7 @@
           <article class="produk">
             <div class="produk-isi">
               <h3>Chartwizard</h3>
-              <p>Aplikasi desktop untuk membuat grafik dan menyaring saham di Bursa Efek Indonesia (IDX/BEI). Ada pemindaian pola, screener, dan analisis sektor.</p>
+              <p>Aplikasi desktop open source untuk charting, scanner pola, screener, dan analisis sektor saham di Bursa Efek Indonesia (IDX/BEI). Tersedia untuk Windows, dengan add-on Pro Research untuk backtest.</p>
               <a class="buka" href="https://chart.codewizard.id">
                 <span class="buka-aksi garis">Buka Chartwizard</span>
                 <span class="buka-domain">chart.codewizard.id</span>
