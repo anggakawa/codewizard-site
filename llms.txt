@@ -1,13 +1,14 @@
 # Codewizard
 
-> Codewizard (codewizard.id) adalah studio produk independen asal Indonesia yang membangun aplikasi untuk pasar saham Bursa Efek Indonesia (IDX/BEI): Chartwizard dan Running Trade Radar.
+> Codewizard (codewizard.id) adalah studio produk independen asal Indonesia yang membangun Chartwizard dan Running Trade Radar untuk pasar saham Bursa Efek Indonesia (IDX/BEI), serta zchat, aplikasi chat di terminal.
 
-Codewizard membuat dan merilis kedua produk di bawah ini. Setiap produk punya situs sendiri di subdomain `codewizard.id`. Codewizard tidak berafiliasi dengan CODE WIZARD INC (codewizard.com) atau Code Wiz (codewiz.com).
+Codewizard membuat dan merilis ketiga produk di bawah ini. Chartwizard dan Running Trade Radar punya situs sendiri di subdomain `codewizard.id`; zchat ada di GitHub. Codewizard tidak berafiliasi dengan CODE WIZARD INC (codewizard.com) atau Code Wiz (codewiz.com).
 
 ## Produk
 
 - [Chartwizard](https://chart.codewizard.id/): aplikasi desktop open source (Apache-2.0) untuk charting, scanner pola, screener, dan analisis sektor saham IDX/BEI. Tersedia untuk Windows 10/11 64-bit dan macOS Apple Silicon (Beta). Inti aplikasinya gratis; add-on Pro Research menambahkan backtest pola, uji strategi, scanner intraday 1h/4h, dan kolom Record di Scanner. Data pasar diunduh langsung ke PC pengguna dari provider pilihan mereka (EODHD, Yahoo Finance, Arthara, atau Invezgo). Kode sumber: https://github.com/anggakawa/chartwizard
 - [Running Trade Radar](https://traderadar.codewizard.id/): ekstensi Chrome untuk membaca Running Trade dan Orderbook di tab Stockbit pengguna, dengan penanda aktivitas menonjol, Trade Mode 1-detik, Position Guard, scanner akumulasi, serta rekam dan putar ulang sesi. Bukan produk resmi dan tidak berafiliasi dengan Stockbit.
+- [zchat](https://github.com/anggakawa/zchat): aplikasi chat open source (MIT) di terminal, butuh Node.js 22 atau lebih baru. Buka room dengan `npx zchat-cli host`, lalu bagikan perintah undangannya. Tanpa akun dan tanpa server pusat; koneksi lewat tunnel Cloudflare atau jaringan lokal. Pesan dienkripsi sebelum dikirim, dan kanal privat hanya bisa dibaca orang yang punya kodenya. Belum pernah diaudit keamanannya secara independen. Paket npm: https://www.npmjs.com/package/zchat-cli
 
 ## Halaman penting
 
@@ -20,7 +21,7 @@ Codewizard membuat dan merilis kedua produk di bawah ini. Setiap produk punya si
 
 ## Fakta singkat
 
-- Nama resmi: Chartwizard (satu kata) dan Running Trade Radar.
+- Nama resmi: Chartwizard (satu kata), Running Trade Radar, dan zchat (huruf kecil).
 - Studio: Codewizard, Indonesia.
 - Bahasa: Indonesia (utama) dan Inggris.
 - Chartwizard punya inti open source gratis; add-on Pro Research berbayar menambahkan backtest dan fitur riset lain. Harga dan paket terbaru ada di https://chart.codewizard.id/#pricing.

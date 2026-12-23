@@ -100,7 +100,7 @@ components:
 
 The first screen is almost white, with the faintest warmth. Codewizard’s name sits in soft black on the left. Under it, one sentence, then a word that leaves and the next word arrives: build, deploy, make it happen. On the right, a sphere of evenly spaced points and links turns, drawn in the same soft black, with a little blur. Small square specks drift through the hero.
 
-The product list continues on the same paper. Chartwizard and Running Trade Radar are the published entries: each has platform, market, and the link to its subdomain, in the same block. Each row opens with its own monochrome band: candles for Chartwizard, the tape for Running Trade Radar. Plan and prices are left to the product’s own site. The footer is one copyright line. There is no contact block yet.
+The product list continues on the same paper. Chartwizard, Running Trade Radar, and zchat are the published entries: each has two specs and a link to its home, in the same block. Two rows open with a monochrome band: candles for Chartwizard, the tape for Running Trade Radar. The zchat row has no band. Plan and prices are left to the product’s own site. The footer is one copyright line. There is no contact block yet.
 
 The palette is paper, ink, and gray. Corners stay square. Instrument Sans does every job.
 

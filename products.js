@@ -33,4 +33,17 @@ window.CODEWIZARD_PRODUCTS = [
     cta: "Buka Running Trade Radar",
     domain: "traderadar.codewizard.id",
   },
+  {
+    name: "zchat",
+    status: "tersedia",
+    summary:
+      "Aplikasi chat open source yang berjalan di terminal. Siapa pun bisa membuka room dan mengundang teman dengan satu perintah, tanpa akun dan tanpa server pusat. Pesan dienkripsi di komputer Anda sebelum dikirim, dan kanal privat hanya bisa dibaca orang yang punya kodenya.",
+    specs: [
+      { label: "Platform", value: "Terminal, Node.js 22+" },
+      { label: "Lisensi", value: "MIT" },
+    ],
+    href: "https://github.com/anggakawa/zchat",
+    cta: "Buka zchat di GitHub",
+    domain: "github.com/anggakawa/zchat",
+  },
 ];

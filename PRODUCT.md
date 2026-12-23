@@ -16,7 +16,7 @@ People arriving at codewizard.id to find which apps the studio makes and where e
 
 ## Product Purpose
 
-Codewizard is a small product studio and the home of several apps. This site is the umbrella landing page at the apex domain codewizard.id. Each product lives on its own subdomain, `<product>.codewizard.id`. Success means a visitor understands the studio, can open each product, and a maintainer can add the next product from one data list.
+Codewizard is a small product studio and the home of several apps. This site is the umbrella landing page at the apex domain codewizard.id. Products live on their own subdomain, `<product>.codewizard.id`, except zchat, which links to its GitHub repository. Success means a visitor understands the studio, can open each product, and a maintainer can add the next product from one data list.
 
 ## Positioning
 
@@ -32,7 +32,8 @@ Visitors open the apex domain in a browser, on a phone or a laptop, often in ord
 - Products render from one list (`products.js`). A no-JS fallback repeats those same entries in the HTML.
 - The first product is Chartwizard: an open-source Windows desktop app for charting, pattern scanning, screening, and sector analysis of IDX/BEI stocks, with a Pro Research add-on for backtesting. Pro is sold via Lynk; the owner asked (2026-10-29) to keep plan and prices off this page, so the card shows platform and market only. The card links to https://chart.codewizard.id.
 - The second product is Running Trade Radar: a Chrome extension that reads Stockbit's Running Trade in the visitor's own tab and flags notable tape activity, with session recording and replay. Added 2026-12-01 at the owner's request. The card says it is not affiliated with Stockbit, shows platform and market only, and links to https://traderadar.codewizard.id. Its row opens with a moving tape band (`radar.js`), added 2026-12-01 at the owner's request.
-- The live list is Chartwizard, then Running Trade Radar. A `segera` status still renders a row without a link if one is added later. There is no coming-soon slot on the page right now.
+- The third product is zchat: an open-source (MIT) terminal chat app where anyone can host a room. Added 2026-12-23 at the owner's request. It has no subdomain, so the card links to https://github.com/anggakawa/zchat. It shows platform and license, and its row has no moving band.
+- The live list is Chartwizard, Running Trade Radar, then zchat. A `segera` status still renders a row without a link if one is added later. There is no coming-soon slot on the page right now.
 - `CNAME` contains exactly `codewizard.id`. A designed `404.html` is required.
 - Do not change anything related to chart.codewizard.id or the repository anggakawa/chartwizard-releases. Do not invent customers, testimonials, benchmarks, or features beyond the brief.
 - No contact section for now. The footer is the copyright line only.
@@ -42,7 +43,7 @@ Visitors open the apex domain in a browser, on a phone or a laptop, often in ord
 
 - The name is Codewizard, one word. Do not restyle it as “Code Wizard” or reuse names, logos, or taglines from codewizard.com or codewiz.com.
 - Visual direction, revised by the owner: almost-white paper (lightened from gray on 2026-10-29), a soft black wireframe globe with a little blur and pixel dust, then the product list. The hero line is “A small studio where we…” with build, deploy, and make it happen swapping one at a time. Black, white, and gray only. No contact section yet. Recorded in `DESIGN.md` and `styles.css`.
-- Proper title, description, robots meta, and Open Graph/Twitter tags. JSON-LD describes Codewizard, the website, and both products; `robots.txt`, `sitemap.xml`, and `llms.txt` keep the site discoverable. A simple original favicon.
+- Proper title, description, robots meta, and Open Graph/Twitter tags. JSON-LD describes Codewizard, the website, and all three products; `robots.txt`, `sitemap.xml`, and `llms.txt` keep the site discoverable. A simple original favicon.
 - Footer: copyright Codewizard only, until a contact block is requested.
 - The visual system is recorded in `DESIGN.md` and applied through custom properties in `styles.css`. Normative values live in those two files and must stay in step.
 
@@ -70,7 +71,7 @@ Motion: `--ease-arrive`, `--ease-leave`, `--ease-swap`, `--duration-feedback` (1
 
 - Say only what the studio can point to.
 - One list of products, easy to extend.
-- The apex page introduces; each product speaks on its own subdomain.
+- The apex page introduces; each product speaks on its own site or repository.
 - Stay light, fast, and readable in Indonesian.
 - Keep the other “code wizard” brands out of the work entirely.
 
