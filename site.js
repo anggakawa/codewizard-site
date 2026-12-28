@@ -135,6 +135,7 @@
         emblem: document.getElementById("lambang"),
         picture: picture,
         words: document.querySelector(".hero-isi"),
+        bar: document.querySelector(".kepala"),
       })
     : null;
   var stage = holder.parentNode;
@@ -298,7 +299,7 @@
       window.clearTimeout(fishTimer);
       fishTimer = window.setTimeout(function () {
         swarm.wake(false);
-      }, 15000);
+      }, 22500);
     }
   });
 

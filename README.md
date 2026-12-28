@@ -53,7 +53,7 @@ Isi `agent` harus benar untuk produknya. Bila belum ada fitur untuk agen, tulis 
 - `llms.txt` — ringkasan situs dan produk untuk agen AI
 - `products.js` — satu-satunya daftar produk untuk peramban yang menjalankan skrip
 - `site.js` — menggambar produk dari daftar itu, mengatur produk yang tampil, pilihan Manusia / Agen, dan tombol salin
-- Easter egg: MAKP dan MYNA lewat di papan ticker Running Trade Radar (`BOARD` di `swarm.js`), dan lambang di hero berubah menjadi dua ikan haruan bila diketuk tiga kali: yang piksel (AI) berputar di tempat, yang halus (manusia) berkeliling halaman
+- Easter egg: MAKP dan MYNA lewat di papan ticker Running Trade Radar (`BOARD` di `swarm.js`), dan lambang di hero berubah menjadi dua ikan haruan bila diketuk tiga kali: yang halus (manusia) memimpin berkeliling halaman, yang piksel (AI) mengikuti sampai iramanya sama, lalu keduanya kembali menjadi lambang
 - `styles.css`, `fonts/` — tampilan; huruf Instrument Sans berlisensi OFL (`fonts/OFL.txt`)
 - `favicon.ico`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — ikon sederhana (6 garis gelombang dalam lingkaran)
 - `og.png` — gambar pratinjau 1200×630; sumbernya `brand/og.html`

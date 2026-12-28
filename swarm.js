@@ -558,16 +558,25 @@ window.CODEWIZARD_SWARM = function (canvas, slots) {
   /* Haruan --------------------------------------------------------------- */
 
   // The emblem's waves are named after the teeth of the haruan, a snakehead
-  // fish. Woken, the emblem lets go and becomes two of them. The one in pixels,
-  // the AI, keeps to the circle. The one in smooth lines, the human, swims once
-  // around the page and comes back to it.
+  // fish. Woken, the emblem lets go and becomes two of them: the human in smooth
+  // lines, the AI in pixels. A story in three parts:
+  // 1. They circle out of step. The AI moves stiffly, in jerks.
+  // 2. The human leads the way around the page. The AI follows, late at first,
+  //    picks up the rhythm and catches up until they swim side by side.
+  // 3. Back on the circle they move as one wave, and become the emblem again.
+  // The AI stays in pixels throughout: it learns the rhythm, not the shape.
   // Lengths are in emblem radii: x from nose to tail, y across the body.
   var FISH_LONG = 2.5;
   var FISH_SIZE = 0.68;
   var FISH_PATH = 0.72; // radius of the circle they swim
   var FISH_PIXEL = 0.04;
-  var FISH_LAP = (Math.PI * 2) / 1.25; // seconds
-  var FISH_TRIP = FISH_LAP * 3; // so they meet on opposite sides again
+  var FISH_WIDE = 0.19; // from the spine to the side of the body
+  // [seconds, value] pairs, joined by a smooth curve in glide().
+  var LEAD = [[0, -0.62, 0], [3, 0, 0], [9, 0, 0.62], [15.5, 0, 1], [19.5, 1.05, 1], [22.5, 1.62, 1], [26, 2.28, 1]]; // laps of the circle, and share of the way around the page
+  var LAG = [[0, 2.26], [3, 2.26], [5.5, 2.75], [11.7, 1.95], [13.6, 0.3], [14.8, 0.3], [19.5, 2.26], [26, 2.26]]; // radii behind
+  var LAG_BEHIND = [[0, 2.26], [3, 2.26], [5.5, 2.75], [10, 1.95], [14, 1.95], [18.5, 2.26], [26, 2.26]]; // where two abreast do not fit
+  var LEARNT = [[0, 0], [4, 0], [12, 1], [26, 1]];
+  var TOGETHER = 20.6; // a moment when the story is told, for reduced motion
   var awake = false;
   var woke = 0;
   var route = null;
@@ -641,45 +650,85 @@ window.CODEWIZARD_SWARM = function (canvas, slots) {
     return dealt;
   })();
 
-  // A closed way around the words, through the circle, as evenly spaced points
-  // measured from the middle of the emblem.
+  function glide(keys, at) {
+    var k = 1;
+    while (k < keys.length - 1 && keys[k][0] < at) {
+      k++;
+    }
+    function slope(n) {
+      return n > 0 && n < keys.length ? (keys[n][1] - keys[n - 1][1]) / (keys[n][0] - keys[n - 1][0]) : 0;
+    }
+    // Level where the curve turns, otherwise the gentler of the two sides.
+    function lean(n) {
+      var a = slope(n);
+      var b = slope(n + 1);
+      return a * b <= 0 ? 0 : (2 * a * b) / (a + b);
+    }
+    var span = keys[k][0] - keys[k - 1][0];
+    var u = Math.max(0, Math.min(1, (at - keys[k - 1][0]) / span));
+    var v = u * u * (3 - 2 * u);
+    return keys[k - 1][1] * (1 - v) + keys[k][1] * v + span * u * (1 - u) * (lean(k - 1) * (1 - u) - lean(k) * u);
+  }
+
+  // The way around the words, from the right of the circle and back to it, as
+  // evenly spaced points measured from the middle of the emblem.
   function plotRoute(b, R) {
     var w = slots.words.getBoundingClientRect();
     var top = canvas.getBoundingClientRect().top;
     var midX = b.x + b.w / 2;
     var midY = b.y + b.h / 2;
+    var narrow = b.y + b.h <= w.top - top + 1; // a phone: the emblem is above the words
+    var bar = slots.bar.getBoundingClientRect().bottom - top;
+    var half = R * FISH_SIZE * FISH_WIDE;
+    // They swim in the margins, smaller where a margin is tight, so the words
+    // stay readable.
+    var tight = Math.min(w.left, narrow ? width - w.right : w.top - top - bar);
+    var fit = Math.max(0.7, Math.min(1, tight / (half * 2)));
+    half *= fit;
     var room = R * FISH_SIZE * 0.32;
-    var left = Math.max(room * 0.7, w.left - room);
-    var right = Math.min(width - room * 0.7, w.right + room);
-    var above = Math.max(room, w.top - top - room);
-    var below = Math.min(height - room * 0.7, w.bottom - top + room);
+    function clear(gap) {
+      return Math.max(half * 1.1, Math.min(room, gap));
+    }
+    var left = w.left - clear(w.left / 2);
+    var right = w.right + clear((width - w.right) / 2);
+    var above = w.top - top - (narrow ? room : clear((w.top - top - bar) / 2));
+    if (!narrow) {
+      // Between the bar and the words, or out of sight behind the bar.
+      above = w.top - top - bar < half * 1.2 ? bar - half * 1.6 : Math.max(above, bar + half * 0.85);
+    }
+    var under = height - (w.bottom - top);
+    // With no room under the words they dive below the edge of the screen.
+    var below = under < half * 2 ? height + half * 1.6 : w.bottom - top + clear(under / 4.6);
     var tall = below - above;
-    var bend = Math.min(room * 1.6, tall * 0.25);
+    // Turn sharply where the way is close to the words, to miss their corners.
+    var bend = Math.min(room * 1.6, tall * 0.25, (Math.min(w.left - left, Math.abs(w.top - top - above)) + half * 0.5) * 1.25);
     function ring(degrees) {
       var a = (degrees * Math.PI) / 180;
       return [midX + Math.cos(a) * FISH_PATH * R, midY + Math.sin(a) * FISH_PATH * R];
     }
     var stops;
-    if (b.y + b.h <= w.top - top + 1) {
+    var corner = narrow ? 9 : 10; // the stop where the way turns along the bottom
+    if (narrow) {
       // A phone: the emblem is above the words.
-      stops = [ring(0), ring(-45), ring(-90), ring(-135), ring(-180), [left, above + tall * 0.3], [left, above + tall * 0.6], [left, below - bend], [left + bend, below], [(left + right) / 2, below], [right - bend, below], [right, below - bend], [right, above + tall * 0.5], [right, above + tall * 0.2]];
+      stops = [ring(45), ring(0), ring(-45), ring(-90), ring(-135), ring(-180), [left, above + tall * 0.06], [left, above + tall * 0.5], [left, below - bend], [left + bend, below], [(left + right) / 2, below], [right - bend, below], [right, below - bend], [right, above + tall * 0.5], [right, above + tall * 0.2], [midX + R * 0.78, midY + R * 0.5], ring(0), ring(-45)];
     } else {
-      stops = [ring(0), ring(-45), ring(-90), [w.right, above], [(w.left + w.right) / 2, above], [left + bend, above], [left, above + bend], [left, above + tall / 2], [left, below - bend], [left + bend, below], [(w.left + w.right) / 2, below], [w.right, below], ring(90), ring(45)];
+      stops = [ring(45), ring(0), ring(-45), ring(-90), [w.right, above], [(w.left + w.right) / 2, above], [left + bend, above], [left, above + bend], [left, above + tall / 2], [left, below - bend], [left + bend, below], [(w.left + w.right) / 2, below], [w.right, below], ring(90), ring(45), ring(0), ring(-45)];
     }
-    // A centripetal curve through the stops, so it never loops at a corner.
+    // A centripetal curve through the stops, so it never loops at a corner. The
+    // first and last stop only give it its direction.
     var fine = [];
-    var many = stops.length;
     function mix(p, q, from, to, u) {
       var k = (u - from) / (to - from);
       return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
     }
-    stops.forEach(function (p1, n) {
-      var p0 = stops[(n + many - 1) % many];
-      var p2 = stops[(n + 1) % many];
-      var p3 = stops[(n + 2) % many];
-      function knot(p, q) {
-        return Math.sqrt(Math.max(1, Math.sqrt(Math.pow(q[0] - p[0], 2) + Math.pow(q[1] - p[1], 2))));
-      }
+    function knot(p, q) {
+      return Math.sqrt(Math.max(1, Math.sqrt(Math.pow(q[0] - p[0], 2) + Math.pow(q[1] - p[1], 2))));
+    }
+    for (var n = 1; n < stops.length - 2; n++) {
+      var p0 = stops[n - 1];
+      var p1 = stops[n];
+      var p2 = stops[n + 1];
+      var p3 = stops[n + 2];
       var u1 = knot(p0, p1);
       var u2 = u1 + knot(p1, p2);
       var u3 = u2 + knot(p2, p3);
@@ -688,8 +737,46 @@ window.CODEWIZARD_SWARM = function (canvas, slots) {
         var a2 = mix(p1, p2, u1, u2, u);
         fine.push(mix(mix(mix(p0, p1, 0, u1, u), a2, 0, u2, u), mix(a2, mix(p2, p3, u2, u3, u), u1, u3, u), u1, u2, u));
       }
+    }
+    fine.push(ring(0));
+    var way = track(
+      fine.map(function (p) {
+        return [p[0] - midX, p[1] - midY];
+      }),
+      0
+    );
+    var length = way.length;
+
+    // Along the bottom the second fish may swim beside the first, if the page has
+    // room for it. This is how far beside, and where it can begin.
+    var spare = narrow ? 0 : Math.min(R * 0.36 * fit, height - below - R * 0.09 * fit);
+    var beside = spare >= R * 0.28 * fit ? spare : 0;
+    // The second fish has a line of its own: out to the side after the corner,
+    // and back in once it is on the circle.
+    var path = FISH_PATH * R;
+    var split = way.gone[(corner - 1) * 40];
+    var merge = length - R * 0.4;
+    var after = R * 2.1;
+    var wide = beside && R * 0.4; // more room in the bend, past the words
+    var lane = [];
+    var steps = Math.ceil((length + after) / 3);
+    for (var m = 0; m <= steps; m++) {
+      var along = (m / steps) * (length + after);
+      var gap = beside + (wide - beside) * ease((along - length + R * 1.7) / (R * 1.2));
+      var out = gap * ease((along - split) / (R * 1.2)) * (1 - ease((along - merge) / (length + after - merge)));
+      lane.push(at(way, path, along, out));
+    }
+    lane = track(lane, after / path);
+    lane.base = length + after;
+    var lead = LEAD.map(function (key) {
+      return [key[0], key[1] * path * Math.PI * 2 + key[2] * length];
     });
-    fine.push(fine[0]);
+    return { way: way, lane: lane, length: length, lead: lead, beside: beside, fit: fit };
+  }
+
+  // A line through the given points, as evenly spaced points with their normals.
+  // It starts at the right of the circle and ends `turned` further around it.
+  function track(fine, turned) {
     var gone = [0];
     for (var i = 1; i < fine.length; i++) {
       gone.push(gone[i - 1] + Math.sqrt(Math.pow(fine[i][0] - fine[i - 1][0], 2) + Math.pow(fine[i][1] - fine[i - 1][1], 2)));
@@ -697,68 +784,115 @@ window.CODEWIZARD_SWARM = function (canvas, slots) {
     var length = gone[gone.length - 1];
     var count = Math.max(8, Math.round(length / 4));
     var points = [];
-    for (var j = 0, k = 1; j < count; j++) {
+    for (var j = 0, k = 1; j <= count; j++) {
       var d = (j / count) * length;
-      while (gone[k] < d) {
+      while (k < gone.length - 1 && gone[k] < d) {
         k++;
       }
-      var p = mix(fine[k - 1], fine[k], gone[k - 1], gone[k], d);
-      points.push([p[0] - midX, p[1] - midY]);
+      var u = (d - gone[k - 1]) / (gone[k] - gone[k - 1] || 1);
+      points.push([fine[k - 1][0] + (fine[k][0] - fine[k - 1][0]) * u, fine[k - 1][1] + (fine[k][1] - fine[k - 1][1]) * u]);
     }
-    return { points: points, length: length };
+    // Taken over a few points, so the body bends without a kink.
+    var normals = points.map(function (_, n) {
+      var reach = Math.min(4, n, count - n);
+      if (!reach) {
+        return n ? [Math.cos(turned), -Math.sin(turned)] : [1, 0];
+      }
+      var dx = points[n + reach][0] - points[n - reach][0];
+      var dy = points[n + reach][1] - points[n - reach][1];
+      var long = Math.sqrt(dx * dx + dy * dy) || 1;
+      return [-dy / long, dx / long];
+    });
+    return { points: points, normals: normals, length: length, gone: gone, turned: turned };
+  }
+
+  // A place on a line, measured from the middle of the emblem. Before and after
+  // the line it is on the circle.
+  function at(line, path, along, out) {
+    if (along <= 0 || along >= line.length) {
+      var turn = -(along <= 0 ? along : along - line.length + line.turned * path) / path;
+      return [Math.cos(turn) * (path + out), Math.sin(turn) * (path + out)];
+    }
+    var spot = (along / line.length) * (line.points.length - 1);
+    var k = Math.min(line.points.length - 2, Math.floor(spot));
+    var u = spot - k;
+    var p = line.points[k];
+    var q = line.points[k + 1];
+    var m = line.normals[k];
+    var n = line.normals[k + 1];
+    return [p[0] + (q[0] - p[0]) * u + (m[0] + (n[0] - m[0]) * u) * out, p[1] + (q[1] - p[1]) * u + (m[1] + (n[1] - m[1]) * u) * out];
   }
 
   function aimFish(b) {
     var R = Math.min(b.w, b.h) / 2 - 3;
     var scale = R * FISH_SIZE;
+    var path = FISH_PATH * R;
     var midX = b.x + b.w / 2;
     var midY = b.y + b.h / 2;
     route = route || plotRoute(b, R);
-    var points = route.points;
-    var many = points.length;
-    var swum = ((clock - woke) / FISH_TRIP) * many;
-    var lit = (FISH_PIXEL * 0.9 * scale) / fish.side;
+    var length = route.length;
+    var lane = route.lane;
+    var time = motion.matches ? TOGETHER : clock - woke;
+
+    var learnt = glide(LEARNT, time);
+    var lead = glide(route.lead, time);
+    var follow = lead - glide(route.beside ? LAG : LAG_BEHIND, time) * R;
+    // Before it has the rhythm, the AI moves in strokes and its tail in steps.
+    var stroke = time * 2.2;
+    var pulse = ease((stroke % 1) * 1.7) - (stroke % 1);
+    follow += pulse * R * 0.3 * (1 - learnt);
+    var beat = clock * 6;
+    var stiff = Math.floor(clock * 5) / 5;
+    var ownBeat = beat * learnt + stiff * 6 * (1 - learnt) + (1 - learnt) * (time * 2 - 9);
+
+    // Full size on the circle, and as small as the margins ask on the way.
+    function size(along) {
+      return scale * (1 - (1 - route.fit) * ease(along / (R * 1.6)) * ease((length + R * 0.6 - along) / (R * 1.6)));
+    }
+    var leadSize = size(lead);
+    var followSize = size(follow);
+
+    // The same spot on the second fish's own line.
+    if (follow >= lane.base) {
+      follow += lane.length - lane.base;
+    } else if (follow > 0) {
+      var step = (follow / lane.base) * (lane.gone.length - 1);
+      var whole = Math.floor(step);
+      follow = lane.gone[whole] + (lane.gone[whole + 1] - lane.gone[whole]) * (step - whole);
+    }
+
+    // Each fish follows its line: the circle, the way around, the circle. The
+    // body goes where the head went.
+    var side = fish.side;
+    var lit = (FISH_PIXEL * 0.9 * followSize) / side;
     for (var i = 0; i < COUNT; i++) {
       var back;
       var across;
-      var tail;
+      var spot;
       if (i % 2) {
-        // The one in pixels, on the circle.
         var slot = (i - 1) / 2;
         var cell = fish.cells[slot % fish.cells.length];
-        var sub = Math.floor(slot / fish.cells.length) % (fish.side * fish.side);
-        tail = (cell[0] * FISH_PIXEL) / FISH_LONG;
-        back = (cell[0] - 0.45 + ((sub % fish.side) + 0.5) * (0.9 / fish.side)) * FISH_PIXEL;
-        across = (cell[1] - 0.45 + (Math.floor(sub / fish.side) + 0.5) * (0.9 / fish.side)) * FISH_PIXEL;
-        var turn = Math.PI + (back * FISH_SIZE) / FISH_PATH - ((clock - woke) / FISH_LAP) * Math.PI * 2;
-        var reach = FISH_PATH * R + (across + sway(cell[0] * FISH_PIXEL, tail, 2)) * scale;
-        toX[i] = midX + Math.cos(turn) * reach;
-        toY[i] = midY + Math.sin(turn) * reach;
-        swell[i] = lit * 1.12 - (trait[i] > 0.86 ? GRAIN + 0.7 : GRAIN);
-        continue;
+        var sub = Math.floor(slot / fish.cells.length) % (side * side);
+        back = (cell[0] - 0.45 + ((sub % side) + 0.5) * (0.9 / side)) * FISH_PIXEL;
+        across = (cell[1] - 0.45 + (Math.floor(sub / side) + 0.5) * (0.9 / side)) * FISH_PIXEL;
+        spot = at(lane, path, follow - back * followSize, (across + sway(cell[0] * FISH_PIXEL, ownBeat)) * followSize);
+        swell[i] = (lit * 1.12 - (trait[i] > 0.86 ? GRAIN + 0.7 : GRAIN)) * ease(time);
+      } else {
+        var s = fish.strokes[fish.stroke[i]];
+        var part = fish.part[i];
+        back = s.x1 + (s.x2 - s.x1) * part + jitter[i] * s.thick;
+        across = s.y1 + (s.y2 - s.y1) * part + (trait[i] - 0.5) * s.thick;
+        spot = at(route.way, path, lead - back * leadSize, (across + sway(back, beat)) * leadSize);
       }
-      var s = fish.strokes[fish.stroke[i]];
-      var part = fish.part[i];
-      back = s.x1 + (s.x2 - s.x1) * part + jitter[i] * s.thick;
-      across = s.y1 + (s.y2 - s.y1) * part + (trait[i] - 0.5) * s.thick;
-      tail = back / FISH_LONG;
-      // The body follows the way the head went.
-      var spot = (((swum - (back * scale * many) / route.length) % many) + many) % many;
-      var k = Math.floor(spot);
-      var here = points[k % many];
-      var next = points[(k + 1) % many];
-      var dx = next[0] - here[0];
-      var dy = next[1] - here[1];
-      var long = Math.sqrt(dx * dx + dy * dy) || 1;
-      var aside = ((across + sway(back, tail, 0)) * scale) / long;
-      toX[i] = midX + here[0] + dx * (spot - k) - dy * aside;
-      toY[i] = midY + here[1] + dy * (spot - k) + dx * aside;
+      toX[i] = midX + spot[0];
+      toY[i] = midY + spot[1];
     }
   }
 
   // The body swings more toward the tail.
-  function sway(back, tail, phase) {
-    return Math.sin(back * 3.1 - clock * 6 + phase) * (0.008 + 0.075 * tail * tail);
+  function sway(back, beat) {
+    var tail = back / FISH_LONG;
+    return Math.sin(back * 3.1 - beat) * (0.008 + 0.075 * tail * tail);
   }
 
   /* Drawing --------------------------------------------------------------- */
@@ -801,6 +935,9 @@ window.CODEWIZARD_SWARM = function (canvas, slots) {
     y.set(toY);
     vx.fill(0);
     vy.fill(0);
+    if (scene === "emblem" && !awake) {
+      swell.fill(0);
+    }
     paint();
   }
 
@@ -820,6 +957,7 @@ window.CODEWIZARD_SWARM = function (canvas, slots) {
     riding = true;
 
     var damp = Math.exp(-dt * 8.5);
+    var fade = scene === "emblem" && !awake ? Math.exp(-dt * 3.5) : 1;
     for (i = 0; i < COUNT; i++) {
       var ex = toX[i] - x[i];
       var ey = toY[i] - y[i];
@@ -842,6 +980,7 @@ window.CODEWIZARD_SWARM = function (canvas, slots) {
       }
       vx[i] = (vx[i] + ax * dt) * damp;
       vy[i] = (vy[i] + ay * dt) * damp;
+      swell[i] *= fade;
       x[i] += vx[i] * dt;
       y[i] += vy[i] * dt;
     }
@@ -952,7 +1091,9 @@ window.CODEWIZARD_SWARM = function (canvas, slots) {
         awake = next;
         woke = clock;
         route = null;
+        var sizes = swell.slice();
         reset();
+        swell.set(sizes); // step() lets these fade
       }
     },
     // Read the ink again after a colour change, and pick smooth or stepped waves.
