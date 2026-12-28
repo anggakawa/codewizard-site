@@ -1,45 +1,52 @@
 ---
 name: Codewizard
-description: Monochrome studio page on almost-white paper, with a soft black wireframe globe.
+description: A two-colour studio page. Turmeric and aubergine, large type, and one swarm of particles that draws every picture.
 colors:
-  paper: "#fcfcfb"
-  ink: "#1a1a1a"
-  caption: "#4a4a4a"
-  dust: "#2a2a2a"
-  hairline: "#e6e6e4"
-  row-wash: "#f3f3f1"
-  selection: "#e8e8e6"
+  kunyit: "#f5b700"
+  terung: "#2a0f33"
+  secondary: "#4f2d2a"
+  idle: "#774f20"
+  rule: "#b8850f"
+  agen-secondary: "#d09909"
+  agen-idle: "#a87713"
+  agen-rule: "#674124"
 typography:
   display:
     fontFamily: "Instrument Sans, Segoe UI, sans-serif"
-    fontSize: "clamp(3.1rem, 7vw, 5.5rem)"
+    fontSize: "clamp(3rem, 7.1vw, 7rem)"
     fontWeight: 600
-    lineHeight: 0.96
-    letterSpacing: "-0.045em"
+    lineHeight: 0.93
+    letterSpacing: "-0.05em"
   headline:
     fontFamily: "Instrument Sans, Segoe UI, sans-serif"
     fontSize: "clamp(2.2rem, 6vw, 3.6rem)"
     fontWeight: 600
-    lineHeight: 0.96
-    letterSpacing: "-0.045em"
+    lineHeight: 0.93
+    letterSpacing: "-0.05em"
   title:
     fontFamily: "Instrument Sans, Segoe UI, sans-serif"
-    fontSize: "clamp(1.8rem, 3vw, 2.4rem)"
+    fontSize: "clamp(2.4rem, 5vw, 5.2rem)"
     fontWeight: 600
-    lineHeight: 1.12
-    letterSpacing: "-0.03em"
-  phrase:
+    lineHeight: 1.08
+    letterSpacing: "-0.05em"
+  lead:
     fontFamily: "Instrument Sans, Segoe UI, sans-serif"
-    fontSize: "clamp(1.7rem, 5vw, 3rem)"
-    fontWeight: 600
-    lineHeight: 1.15
-    letterSpacing: "-0.03em"
+    fontSize: "clamp(1.2rem, 2vw, 1.45rem)"
+    fontWeight: 400
+    lineHeight: 1.45
+    letterSpacing: "-0.015em"
   body:
     fontFamily: "Instrument Sans, Segoe UI, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.55
-    letterSpacing: "-0.015em"
+    letterSpacing: "normal"
+  nav:
+    fontFamily: "Instrument Sans, Segoe UI, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.55
+    letterSpacing: "normal"
   label:
     fontFamily: "Instrument Sans, Segoe UI, sans-serif"
     fontSize: "0.875rem"
@@ -61,190 +68,215 @@ spacing:
   "10": "4rem"
   sheet-x: "clamp(1.25rem, 4vw, 3.5rem)"
   section: "clamp(4rem, 8vw, 6.5rem)"
+  text: "1rem"
+  action: "2rem"
+  action-phone: "1.25rem"
+  pair: "2rem"
+  pair-phone: "1.5rem"
+  stage: "2rem"
+  stage-phone: "1.25rem"
+  column: "3rem"
+  row: "4rem"
+  row-phone: "3rem"
 components:
-  visit-link:
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
+  button:
+    backgroundColor: "{colors.terung}"
+    textColor: "{colors.kunyit}"
+    typography: "{typography.body}"
     rounded: "{rounded.none}"
-    padding: "0"
-  visit-link-hover:
-    textColor: "{colors.ink}"
-  hero-link:
-    textColor: "{colors.ink}"
+    padding: "0 1.5rem"
+    height: "3.25rem"
+  switch:
+    backgroundColor: "{colors.kunyit}"
+    textColor: "{colors.terung}"
+    typography: "{typography.nav}"
+    rounded: "{rounded.none}"
+    padding: "0 1rem"
+    height: "2.75rem"
+  switch-on:
+    backgroundColor: "{colors.terung}"
+    textColor: "{colors.kunyit}"
+  link:
+    textColor: "{colors.terung}"
     typography: "{typography.body}"
     rounded: "{rounded.none}"
     padding: "0"
-  product-row:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
+  index-name:
+    textColor: "{colors.idle}"
+    typography: "{typography.title}"
+    padding: "0"
+  index-name-current:
+    textColor: "{colors.terung}"
+  command:
+    textColor: "{colors.terung}"
+    typography: "{typography.nav}"
     rounded: "{rounded.none}"
-    padding: "2.5rem 0"
-  product-row-hover:
-    backgroundColor: "{colors.row-wash}"
-    textColor: "{colors.ink}"
-  nav-link:
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "0.5rem 0.25rem"
-  nav-link-hover:
-    textColor: "{colors.ink}"
+    padding: "0.75rem 1rem"
 ---
 
 # Design System: Codewizard
 
 ## Overview
 
-**Creative North Star: "The Quiet Globe"**
+**Creative North Star: "One swarm, two readers"**
 
-The first screen is almost white, with the faintest warmth. Codewizard’s name sits in soft black on the left. Under it, one sentence, then a word that leaves and the next word arrives: build, deploy, make it happen. On the right, a sphere of evenly spaced points and links turns, drawn in the same soft black, with a little blur. Small square specks drift through the hero.
+Codewizard makes software for people and for AI agents, and the page shows it instead of claiming it. A switch in the header, Manusia / Agen, turns the whole page over: turmeric paper with aubergine ink becomes aubergine paper with turmeric ink, the emblem's waves go from smooth to stepped, and each product says how an agent connects to it.
 
-The product list continues on the same paper. Chartwizard, Running Trade Radar, and zchat are the published entries: each has two specs and a link to its home, in the same block. Two rows open with a monochrome band: candles for Chartwizard, the tape for Running Trade Radar. The zchat row has no band. Plan and prices are left to the product’s own site. The footer is one copyright line. There is no contact block yet.
-
-The palette is paper, ink, and gray. Corners stay square. Instrument Sans does every job.
+One set of particles draws every picture. In the hero it is the emblem, a circle of Sasirangan waves. As the page scrolls it lets go and gathers again as candles, a trading-floor ticker, two terminals, and a memory graph.
 
 **Key Characteristics:**
 
-- A full-viewport paper hero, then the product list on the same field
-- One soft-black wireframe globe, slow, slightly blurred, paused off-screen and when the tab is hidden
-- Pixel dust in the hero, sparser over the type
-- One swapping phrase under the sentence, with the first word in the HTML
-- No chromatic accent
-- Square corners, hairline rules, one type family
-- Bahasa Indonesia for the product list; the hero line is the English the owner wrote
+- Two colours, named after what they look like: kunyit (turmeric) and terung (aubergine)
+- One swarm, one canvas, one picture at a time
+- Very large type, one family, two weights
+- Square corners, no shadows, no gradients
+- One screen for all products, changed by scrolling, pointing, tapping, or the keyboard
+- Bahasa Indonesia throughout
 
 ## Colors
 
-Black, white, and the grays between them. Hue does not carry meaning.
+| Token | Manusia | Agen | Use |
+|---|---|---|---|
+| `--color-paper` | `#f5b700` kunyit | `#2a0f33` terung | The field, everywhere |
+| `--color-ink` | `#2a0f33` terung | `#f5b700` kunyit | Type, particles, filled button, control borders |
+| `--color-secondary` | 82% ink, about `#4f2d2a` | about `#d09909` | Lead sentence, spec labels, addresses, footer |
+| `--color-idle` | 62% ink, about `#774f20` | about `#a87713` | Product names that are not showing. Large type only |
+| `--color-rule` | 30% ink, about `#b8850f` | about `#674124` | Hairlines |
 
-### Primary
+The three tints are mixed from ink and paper with `color-mix`, so they follow the switch without a second set of values. The canvas reads its ink from the computed `color`.
 
-There is no chromatic primary. Paper (`#fcfcfb`, `--color-paper`) is the field for the hero and the list: almost pure white, with the faintest warmth. Ink (`#1a1a1a`, `--color-ink`) is the type and the globe.
-
-### Neutral
-
-- **Paper** (`#fcfcfb`, `--color-paper`): The whole page, including the hero and the 404 page.
-- **Ink** (`#1a1a1a`, `--color-ink`): Headings, the swapping word, actions, and the globe. Focus rings use `currentColor`.
-- **Caption** (`#4a4a4a`, `--color-secondary`): The hero sentence, spec labels, the domain, the footer, and the 404 explanation.
-- **Dust** (`#2a2a2a`, `--color-dust`): Pixel specks in the hero, drawn at low alpha.
-- **Hairline** (`#e6e6e4`, `--color-rule`): Rules in the product list and above the footer.
-- **Row wash** (`#f3f3f1`, `--color-hover`): A live product row under the pointer or keyboard.
-- **Selection** (`#e8e8e6`): Text selection.
-
-The globe is soft black at varying opacity and width, then blurred by less than a pixel. Back links and points are faint hairlines and specks; front ones are darker, thicker, and larger. That is depth, not a second color.
+Contrast on paper: ink 9.6:1 both ways, secondary at least 6.7:1, idle at least 3.9:1.
 
 ### Named Rules
 
-**The Monochrome Rule.** Do not introduce a hue. Gray is the only secondary tone. A link is underlined, not recolored.
+**The Two Colour Rule.** Kunyit and terung, and mixes of the two. A third hue needs the owner's decision.
+
+**The Swap Rule.** The agent view swaps paper and ink. It never gets colours of its own.
 
 ## Typography
 
-**Display Font:** Instrument Sans (Segoe UI, sans-serif)
-**Body Font:** Instrument Sans
-**Label/Mono Font:** none. Spec values use the same face with tabular numbers.
+Instrument Sans does every job, at 400 and 600.
 
-**Character:** One modern grotesque, weights 400 and 600. The hero name is large and tightly tracked. The sentence under it is caption gray. The swapping phrase is ink, smaller than the name, and stays on one line.
-
-### Hierarchy
-
-- **Display** (600, `clamp(3.1rem, 7vw, 5.5rem)`, line-height 0.96): “Codewizard” in the hero.
-- **Headline** (600, `clamp(2.2rem, 6vw, 3.6rem)`, line-height 0.96): The 404 title.
-- **Title** (600, `clamp(1.8rem, 3vw, 2.4rem)`, line-height 1.12): A product name.
-- **Phrase** (600, `clamp(1.7rem, 5vw, 3rem)`, line-height 1.15): The swapping line under the hero sentence.
-- **Body** (400, `1.0625rem`, line-height 1.55): Product descriptions.
-- **Label** (400, `0.875rem`): Spec labels, domains, the footer.
+- **Display:** The hero sentence, “Manusia dan AI, satu gelombang.” The poetry stays here; the lead under it says plainly what the studio makes.
+- **Headline:** The 404 title.
+- **Title:** Product names. On a phone `min(2.1rem, 9vw)`, so the longest name stays on one line.
+- **Lead:** The sentence under a headline.
+- **Body:** Descriptions, actions. In the stage on a phone, 16px.
+- **Nav:** The switch, commands, copy buttons.
+- **Label:** Spec labels, addresses, the footer.
 
 ### Named Rules
 
-**The One Face Rule.** Do not add a serif or a monospace costume.
+**The One Face Rule.** No serif, and no monospace, not even for a command.
 
 ## Layout
 
-The hero is `100svh`. From 721px the copy is the left column and the sphere is drawn toward the right of a canvas that covers the hero. The header sits over it: wordmark and “Produk”. On a phone a spacer holds the sphere above the name, so the type does not cross it. The field stays paper at both sizes.
+Everything starts and ends on `--space-gutter`: `--space-sheet-x`, or the inset that centres the `--size-sheet` measure of 76rem.
 
-The product list is paper, padded by `--space-section`, aligned to the same left edge as the hero copy (`--space-sheet-x`, or the inset that keeps a 76rem measure centered). Each product is two columns on a wide screen and one column on a phone. The footer is a single line under a hairline.
+- **Hero:** one screen. Words left, emblem right. On a phone the emblem sits above the words.
+- **Stage:** one screen that stays put. Names left, picture right, and under them the words on the left with specs and link on the right. On a phone: picture, names, words. Each product gets 60% of a screen of scrolling.
+- **Plain list:** the same products stacked under hairlines. It is what shows without JavaScript, and whenever the stage would not fit (a short window, or strong zoom). `site.js` measures this, so nothing is ever cut off.
+- **Footer:** one copyright line.
+
+### Spacing roles
+
+`--space-1` to `--space-10` are the steps. A component uses a role where one exists, so the same relationship always has the same distance.
+
+| Token | Wide | Phone | The gap between |
+|---|---|---|---|
+| `--space-text` | 1rem | 1rem | A name and its description |
+| `--space-action` | 2rem | 1.25rem | Text and the action that follows |
+| `--space-pair` | 2rem | 1.5rem | Two actions, or two specs, side by side |
+| `--space-stage` | 2rem | 1.25rem | The parts of the stage |
+| `--space-column` | 3rem | one column | Left column and right column |
+| `--space-row` | 4rem | 3rem | A divider and its content, in the plain list |
+
+The phone breakpoint is 720px. Phones shorter than 700px get a smaller title (`min(1.75rem, 8vw)`), 15px stage text, and `--space-stage` of 0.75rem.
+
+**The Closer Together Rule.** Things that belong together sit closer than things that don't.
+
+**The Even Ends Rule.** The plain list starts and ends with `--space-section`. The last row's own padding counts toward it.
+
+## Borders
+
+| Token | Value | Use |
+|---|---|---|
+| `--border-control` | 1px ink | The switch |
+| `--border-hairline` | 1px rule | Command box, plain list, footer |
+| `--border-focus` | 2px `currentColor` | Keyboard focus, everywhere |
+
+**The Edge Rule.** The footer line crosses the full window. Lines inside the content are only as wide as the content.
 
 ## Elevation & Depth
 
-No drop shadows. Inside the globe, nearer points are larger and more opaque, and the canvas is blurred slightly. Product rows do not lift.
-
-### Shadow Vocabulary
-
-None.
-
-### Named Rules
-
-**The Flat Row Rule.** Hover washes the row. It does not raise it.
+None. No shadows and no blur.
 
 ## Shapes
 
-`--radius-none` is `0`. The sheet, rows, links, and focus rings are square. The only curves are the globe’s points and the links between them.
+`--radius-none` is `0`. Particles are squares. The one round thing is the emblem, and the circle that opens the other colour.
 
 ## Components
 
-### Buttons
+### Switch (Manusia / Agen)
 
-There is no filled button.
+Two buttons in one ink border, each `--size-tap` tall, with `aria-pressed`. The chosen half is filled with ink. Pressing the other half opens the swapped page as a circle from that button (760ms, View Transitions). Browsers without it, and reduced motion, change at once. The page always opens as Manusia.
 
-- **Hero link:** “Lihat produk”, ink, a 1px underline, minimum height 2.75rem. Hover shifts it 3px right. Pressed, it fades to opacity 0.65. Reduced motion keeps the fade and drops the shift.
-- **Visit link:** On paper, carbon, same underline and shift. The domain sits under it in caption gray.
-- **Focus:** 2px `currentColor` outline.
+### Filled button
 
-### Cards / Containers
+One per page: “Salin untuk agen Anda”. Ink fill, paper text, `--size-button` tall. It copies a prompt that points an agent to `llms.txt`. The label becomes “Tersalin”, or “Gagal” if the browser refuses, for 1.8s, and a status line says it to screen readers.
 
-- **Corner style:** square.
-- **Background:** Paper. Row wash only when the row is a link and it is hovered or focused.
-- **Border:** A hairline on top.
-- **Padding:** `--space-8` vertically.
-- **Coming soon:** The renderer still accepts `status: "segera"` as a row without a link. The live list does not include one.
+### Links
 
-### Navigation
+The action text (`.buka-aksi`) is semibold with a hairline underline. Hover shifts it by `--shift-nudge` and redraws the line. The address under a product link is plain text.
 
-Wordmark plus “Produk”, in ink on paper. Hover underlines. Pressed fades. Each link is at least 2.75rem tall. There is no contact link.
+**The One Underline Rule.** One link, one underline.
 
-### The swapping phrase
+### Product index
 
-Under “A small studio where we…”, the visible phrase is build, then deploy, then make it happen. The change is a short monochrome glitch, about 420ms: the old word jitters a few pixels and two bands of it slip sideways (one ink, one gray; each band has paper behind it so it reads as a slip, not a double), then the next phrase arrives as scrambled glyphs (`#/\<>_=+*01x`) that settle left to right. It steps every ~45ms so it reads as digital rather than eased. No color split. Three 2px marks under it show which phrase is up and fill over the 2.8s it stays. “build” is in the HTML. Reduced motion shows “build, deploy, make it happen” as one still line and does not cycle. A visually hidden sentence carries the full line.
+Product names as buttons, at title size. The one showing is ink and 0.12em to the right, the others are idle. A mouse previews by pointing. A click, a tap, or keyboard focus scrolls to that product.
 
-### Globe
+### Product words
 
-A canvas behind the hero. Points sit evenly on a tilted sphere (a Fibonacci spiral, offset so none sits on a pole) and are linked by its triangulation, the convex hull, so every link is about the same length and the mesh reads as a calm geodesic net, drawn in soft black. On load the points start as scattered dust and gather into the sphere over about 2.4s (wall-clock time, so dropped frames do not stretch it), then the links draw out. Among the mesh, a few wave bands (four on a wide screen, three on a phone) wrap the sphere like latitudes and turn with it: slow uneven swells with an occasional tall, narrow, rounded peak, taken from the logo's Sasirangan lines. They are seeded, so they keep one shape on every load, lighter than the links at every depth, and they draw out along their length once the sphere has closed. Links, waves, and points are sorted into eight depth layers and drawn back to front: the back of the sphere is 0.45px hairlines at about 5% opacity, the front about 0.95px at about 50%, and points grow from specks to 2px dots toward the viewer. One 0.75px hairline at about 11% marks the silhouette. A few signals run along front-facing links, a short stroke that fades toward its tail with a round head, easing in and out; the node a signal reaches swells briefly. There are no rings. The sphere leans toward a mouse pointer, drifts up as the hero scrolls away, and spins faster for a moment after a scroll. Pixel dust is small squares (1.5–2px, snapped to device pixels) on the same canvas, drifting upward, thinner over the type. The canvas is blurred by 0.3px. The sphere turns at about 0.18 rad/s. Device pixel ratio is capped at 2, and at 1.5 below 720px. The canvas size is read on resize, not every frame. The loop stops when the tab is hidden or the canvas leaves the screen. `prefers-reduced-motion` draws one still frame and does not start the loop. If the script fails, the hero type remains, including the first phrase.
+Description, two specs, link. In the agent view the description becomes one sentence on what an agent can do, and a command to copy when there is one. A product without agent features says so. All products share one grid cell, so nothing jumps.
 
-### Chart band
+### The swarm
 
-The Chartwizard row opens with a canvas across both columns (`chart.js`), the globe’s idea told as a chart. When the row scrolls in, dust gathers into candlesticks, then a seven-candle moving average draws out from the left. Rising candles are hollow and falling candles solid, so one ink is enough. The tape then slides left and new candles enter on the right. Every few seconds a scan line sweeps across; where a candle is the low or high of the five on each side, it leaves corner brackets around five candles and a small square at the turn, then fades. At most three brackets show at once. A mouse over the row draws a dashed crosshair that snaps to a candle. The data is a seeded random walk: no prices, no axis labels, nothing that reads as a capture of the app. It pauses off-screen and when the tab is hidden; reduced motion draws one still, assembled frame.
+`swarm.js`, one canvas that stays with the window behind the hero and the stage. 9,500 square particles, 4,200 on a phone.
 
-### Tape band
+- **Emblem:** a circle and thirteen wave lines, leaning, after the Sasirangan *gigi haruan* motif. Neighbours share their swell so they nest and do not cross. Rounded peaks travel along them. In the agent view the same waves are sampled into square steps.
+- **Candles (Chartwizard):** rising hollow, falling solid. The tape slides left at about one candle every two seconds, and the newest one stretches out from its open and wavers until it closes.
+- **Ticker (Running Trade Radar):** a trading-floor board. Rows of lamps in a 5 by 7 letter grid run left at slightly different speeds: a code, a price, a triangle up or down, the change. Four rows, three on a phone. Added at the owner's request, 2026-12-28.
+- **Terminals (zchat):** two panes marked by corners, words as bars. Every 3.2s a message is typed on one side, crosses in pieces, and settles into the same words on the other. Your own words are solid, the other person's hollow.
+- **Memory graph (Brain):** hexagons are topics, small shapes are memories. They drift a little, and every 3.6s a recall runs out from one topic: links thicken and shapes swell as it passes.
+- **Two small secrets:** MAKP and MYNA, codes the owner asked for, run past on the ticker like any other. Three taps on the emblem turn it into two haruan, the snakehead fish its waves are named after, for fifteen seconds. The one in pixels, the AI, keeps to the circle. The one in smooth lines, the human, swims once around the page, past the words, and comes back to it. Asked for by the owner. Added 2026-12-28. Never hint at either on the page.
+- **No picture set:** the emblem again.
 
-The Running Trade Radar row opens with a canvas across both columns (`radar.js`), the same paper and ink as the chart band. Dust gathers into the tape on arrival. Each print is a hairline from a midline: a buy rises to a hollow square head, a sell drops to a solid one, and the length follows its size. Prints land at a faint "now" hairline just inside the right fade, grow out of the midline, and slide left at about 26px/s, in bursts and pauses. A lighter line carries the running net flow, faded at both ends. A large print is drawn heavier and sends out two rings that fade within about 1.5s (at most three at once). When four prints in a row land on one side, corner brackets close around the run with a small square on its outer edge (at most two at once). Seeded, so it opens the same way on every visit: no tickers, no prices, nothing that reads as a capture of the app. It pauses off-screen and when the tab is hidden; reduced motion draws one still frame. Hidden in print.
+Particles spring to their places, with a cross-wind while they travel, and move aside for a mouse. Once in place they ride along with their picture, so it stays sharp while it moves or scrolls. All of it is seeded. Codes and prices are invented: never use a real ticker, price, or name.
 
-### Specification list
-
-Label column 5.8rem in caption gray. Values in ink, tabular numbers, hairline between rows.
+The loop stops when the tab is hidden and when the canvas is off screen. Pixel ratio is capped at 2. Reduced motion draws each picture in place, once, without a loop.
 
 ### Motion
 
-One entrance and one reveal. On load the header fades in and the hero lines rise out of their masks, staggered over about 0.8s. The product list reveals once as it scrolls in: the hairline draws from the left, then the words and spec rows follow. Links share one underline that leaves to the right and returns from the left on hover. A product row washes in from the left under the pointer. The header gains a paper backdrop with a blur and a hairline once the page scrolls. `prefers-reduced-motion` turns all of this off and shows everything in place.
+The swarm is the only thing that moves on its own, one picture at a time. Text is there from the first paint. Everything else that moves answers something the visitor did.
 
 ### Logo and icons
 
-The emblem is an ink circle filled with parallel, organic wave lines with now and then a sharp, rounded peak, after the Sasirangan *gigi haruan* motif of Banjar cloth. It has no nodes. `brand/emblem.svg` is the master; `brand/icon.svg` is the simplified six-line icon for 16–127px. Both are ink `#1a1a1a` on no background. The favicons (`favicon.ico`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) are the icon on paper. `og.png` is built from `brand/og.html`: the name, the sentence and the first phrase on the left, the emblem on the right. The header keeps the text wordmark; there is no emblem in the page UI yet.
+`brand/emblem.svg` is the master, `brand/icon.svg` the six-line icon for 16–127px, both terung on no background. The favicons are the icon on kunyit. `og.png` is built from `brand/og.html`. The header keeps the text wordmark.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** add a product in `products.js` and mirror the article in `index.html`.
-- **Do** keep the globe monochrome, slow, and out of the product list.
-- **Do** keep the wave bands lighter than the mesh; the mesh is what reads first.
-- **Do** keep hero type off the sphere, especially on a phone.
-- **Do** leave the footer as a copyright line until a contact block is asked for.
+- **Do** add a product in `products.js` and mirror the article in `index.html`, agent sentence included.
+- **Do** check any agent claim or command against the product before writing it.
+- **Do** use a spacing role for a gap, and add a role before typing a raw value twice.
+- **Do** check both views, Manusia and Agen, for every change.
 
 ### Don't:
 
-- **Don't** add a colored accent, a gradient fill, or a glow on the globe.
-- **Don't** put a second field color behind the product list.
-- **Don't** hide the hero sentence behind the animation or behind a failed script.
+- **Don't** add a third colour, a gradient, a glow, or a shadow.
+- **Don't** add a second canvas or a second moving picture beside the swarm.
+- **Don't** put body text in the idle colour.
+- **Don't** hide words behind the animation or behind a failed script.
 - **Don't** invent products, prices, or screenshots.
 - **Don't** imply this studio is CODE WIZARD INC or Code Wiz.

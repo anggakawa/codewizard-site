@@ -1,372 +1,344 @@
+/* Draws the products from products.js, then runs the page: which product is on
+   the stage, the Manusia/Agen switch, and the copy buttons. Without this script
+   index.html still shows every product as a plain list. */
 (function () {
   "use strict";
 
-  var root = document.getElementById("daftar-isi");
+  var root = document.documentElement;
+  var section = document.getElementById("daftar");
+  var holder = document.getElementById("daftar-isi");
   var products = window.CODEWIZARD_PRODUCTS;
-  if (!root || !Array.isArray(products)) {
-    return;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function make(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) {
+      node.className = className;
+    }
+    if (text) {
+      node.textContent = text;
+    }
+    return node;
   }
 
-  var fragment = document.createDocumentFragment();
+  function filled(value) {
+    return typeof value === "string" && value !== "";
+  }
 
-  products.forEach(function (product) {
-    if (!product || typeof product.name !== "string" || product.name === "") {
-      return;
-    }
+  /* Products -------------------------------------------------------------- */
 
+  var shown = [];
+
+  function card(product) {
     var isSoon = product.status === "segera";
-    var href = typeof product.href === "string" ? product.href : "";
-    var hasLink = !isSoon && href.indexOf("https://") === 0;
+    var article = make("article", "produk");
+    var body = make("div", "produk-isi");
+    body.appendChild(make("h3", "", product.name));
 
-    var article = document.createElement("article");
-    article.className = isSoon ? "produk produk-segera" : "produk";
-
-    if (product.visual === "chart") {
-      var visual = document.createElement("canvas");
-      visual.className = "grafik";
-      visual.setAttribute("aria-hidden", "true");
-      article.appendChild(visual);
-    } else if (product.visual === "tape") {
-      var tape = document.createElement("canvas");
-      tape.className = "pita";
-      tape.setAttribute("aria-hidden", "true");
-      article.appendChild(tape);
+    if (filled(product.summary)) {
+      body.appendChild(make("p", "untuk-manusia", product.summary));
     }
-
-    var body = document.createElement("div");
-    body.className = "produk-isi";
-
-    var heading = document.createElement("h3");
-    heading.textContent = product.name;
-    body.appendChild(heading);
-
-    if (typeof product.summary === "string" && product.summary !== "") {
-      var summary = document.createElement("p");
-      summary.textContent = product.summary;
-      body.appendChild(summary);
-    }
-
-    if (hasLink) {
-      var link = document.createElement("a");
-      link.className = "buka";
-      link.href = href;
-      var action = document.createElement("span");
-      action.className = "buka-aksi garis";
-      action.textContent = product.cta || product.name;
-      link.appendChild(action);
-      if (typeof product.domain === "string" && product.domain !== "") {
-        var domain = document.createElement("span");
-        domain.className = "buka-domain";
-        domain.textContent = product.domain;
-        link.appendChild(domain);
+    if (product.agent && filled(product.agent.text)) {
+      var forAgents = make("div", "untuk-agen");
+      forAgents.appendChild(make("p", "", product.agent.text));
+      if (filled(product.agent.command)) {
+        var command = make("div", "perintah");
+        command.appendChild(make("code", "", product.agent.command));
+        var copy = make("button", "", "Salin");
+        copy.type = "button";
+        copy.dataset.salin = product.agent.command;
+        copy.setAttribute("aria-label", "Salin perintah untuk " + product.name);
+        command.appendChild(copy);
+        forAgents.appendChild(command);
       }
-      body.appendChild(link);
-    } else if (isSoon) {
-      var note = document.createElement("p");
-      note.className = "kosong";
-      note.textContent = product.note || "Segera hadir.";
-      body.appendChild(note);
+      body.appendChild(forAgents);
     }
-
+    if (isSoon) {
+      body.appendChild(make("p", "kosong", product.note || "Segera hadir."));
+    }
     article.appendChild(body);
 
+    var side = make("div", "produk-sisi");
     if (!isSoon && Array.isArray(product.specs)) {
-      var list = document.createElement("dl");
-      list.className = "spesifikasi";
-      product.specs.forEach(function (spec, i) {
-        if (!spec || typeof spec.label !== "string" || typeof spec.value !== "string") {
-          return;
-        }
-        var row = document.createElement("div");
-        row.style.setProperty("--i", String(i));
-        var term = document.createElement("dt");
-        term.textContent = spec.label;
-        var value = document.createElement("dd");
-        value.textContent = spec.value;
-        row.appendChild(term);
-        row.appendChild(value);
-        list.appendChild(row);
-      });
-      article.appendChild(list);
-    }
-
-    fragment.appendChild(article);
-  });
-
-  root.replaceChildren(fragment);
-})();
-
-(function () {
-  "use strict";
-
-  // The list arrives once: the hairline draws, then the words follow.
-  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (motion.matches || !("IntersectionObserver" in window)) {
-    return;
-  }
-
-  var section = document.getElementById("daftar");
-  var targets = [];
-  if (section) {
-    targets.push(section);
-  }
-  Array.prototype.forEach.call(document.querySelectorAll(".produk"), function (row) {
-    targets.push(row);
-  });
-
-  var watcher = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("tampak");
-          watcher.unobserve(entry.target);
+      var list = make("dl", "spesifikasi");
+      product.specs.forEach(function (spec) {
+        if (spec && filled(spec.label) && filled(spec.value)) {
+          var row = make("div");
+          row.appendChild(make("dt", "", spec.label));
+          row.appendChild(make("dd", "", spec.value));
+          list.appendChild(row);
         }
       });
-    },
-    { rootMargin: "0px 0px -12% 0px" }
-  );
-
-  targets.forEach(function (target) {
-    var box = target.getBoundingClientRect();
-    // Anything already on screen at load is left alone.
-    if (box.top < window.innerHeight * 0.88) {
-      return;
+      side.appendChild(list);
     }
-    target.classList.add("siap");
-    watcher.observe(target);
-  });
-})();
-
-(function () {
-  "use strict";
-
-  var header = document.getElementById("kepala");
-  if (!header) {
-    return;
-  }
-
-  var ticking = false;
-
-  function update() {
-    ticking = false;
-    header.classList.toggle("tergulir", window.scrollY > 8);
-  }
-
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
+    if (!isSoon && filled(product.href) && product.href.indexOf("https://") === 0) {
+      var link = make("a", "buka");
+      link.href = product.href;
+      link.appendChild(make("span", "buka-aksi garis", product.cta || product.name));
+      if (filled(product.domain)) {
+        link.appendChild(make("span", "buka-domain", product.domain));
       }
-    },
-    { passive: true }
-  );
-  update();
-})();
+      side.appendChild(link);
+    }
+    article.appendChild(side);
+    return article;
+  }
 
-(function () {
-  "use strict";
-
-  var el = document.getElementById("kata");
-  if (!el) {
+  if (!section || !holder || !Array.isArray(products)) {
     return;
   }
 
-  var words = ["build", "deploy", "make it happen"];
-  var marks = document.querySelectorAll("#jejak span");
-  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var hold = 2800;
-  var index = 0;
-  var timer = 0;
-  var token = 0;
-
-  document.documentElement.style.setProperty("--tahan", hold + "ms");
-
-  function letters(word) {
-    el.textContent = "";
-    var spans = [];
-    for (var i = 0; i < word.length; i++) {
-      var span = document.createElement("span");
-      span.className = "huruf";
-      span.textContent = word.charAt(i);
-      el.appendChild(span);
-      spans.push(span);
-    }
-    return spans;
-  }
-
-  function mark(active) {
-    for (var i = 0; i < marks.length; i++) {
-      var m = marks[i];
-      m.classList.remove("aktif");
-      m.classList.toggle("selesai", i < active);
-    }
-    if (marks[active]) {
-      // Restart the fill even when the same mark is active again.
-      void marks[active].offsetWidth;
-      marks[active].classList.add("aktif");
-    }
-  }
-
-  function swap(run) {
-    if (run !== token) {
+  var index = make("ul", "indeks");
+  var cards = document.createDocumentFragment();
+  products.forEach(function (product) {
+    if (!product || !filled(product.name)) {
       return;
     }
-    if (document.hidden) {
-      timer = window.setTimeout(function () {
-        swap(run);
-      }, 400);
-      return;
-    }
+    var at = shown.length;
+    var item = make("li");
+    var button = make("button", "", product.name);
+    button.type = "button";
+    item.appendChild(button);
+    index.appendChild(item);
 
-    glitch(words[(index + 1) % words.length], run, function () {
-      index = (index + 1) % words.length;
-      mark(index);
-      timer = window.setTimeout(function () {
-        swap(run);
-      }, hold);
+    button.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "mouse") {
+        pick(at);
+      }
     });
+    button.addEventListener("focus", function () {
+      if (button.matches(":focus-visible")) {
+        goTo(at);
+      }
+    });
+    button.addEventListener("click", function () {
+      goTo(at);
+    });
+
+    var article = card(product);
+    cards.appendChild(article);
+    shown.push({ button: button, article: article, visual: filled(product.visual) ? product.visual : "emblem-kecil" });
+  });
+  holder.replaceChildren(cards);
+  if (!shown.length) {
+    return;
+  }
+  var picture = make("div", "gambar");
+  holder.parentNode.insertBefore(index, holder);
+  holder.parentNode.insertBefore(picture, holder);
+  section.style.setProperty("--jumlah", String(shown.length));
+
+  /* The stage: one screen that stays put while scrolling changes the product. */
+
+  var swarm = window.CODEWIZARD_SWARM
+    ? window.CODEWIZARD_SWARM(document.getElementById("kawanan"), {
+        emblem: document.getElementById("lambang"),
+        picture: picture,
+        words: document.querySelector(".hero-isi"),
+      })
+    : null;
+  var stage = holder.parentNode;
+  var staged = false;
+  var current = -1;
+  var step = -1;
+  var heading = -1; // the product a click is scrolling to
+  var headingTimer = 0;
+
+  function pick(at) {
+    if (at !== current) {
+      current = at;
+      shown.forEach(function (entry, i) {
+        entry.article.classList.toggle("tampil", i === at);
+        if (i === at) {
+          entry.button.setAttribute("aria-current", "true");
+        } else {
+          entry.button.removeAttribute("aria-current");
+        }
+      });
+    }
+    scene();
   }
 
-  // The change is a short monochrome glitch: the old word jitters and two
-  // bands of it slip sideways, then the new word arrives as scrambled glyphs
-  // that settle left to right. Steps every ~45ms, so it reads as digital, not
-  // as easing. About 420ms in all. Ink and one grey; no colour split.
-  var GLYPHS = "#/\\<>_=+*01x";
-  var GLITCH = 420;
-  var SWAP_AT = 130;
-  var STEP = 45;
-
-  function glitch(word, run, done) {
-    var begin = 0;
-    var lastStep = -STEP;
-    var swapped = false;
-    var spans = null;
-    var slices = [makeSlice("kata-iris"), makeSlice("kata-iris kata-iris-abu")];
-
-    function makeSlice(cls) {
-      var s = document.createElement("span");
-      s.className = cls;
-      s.setAttribute("aria-hidden", "true");
-      return s;
-    }
-
-    function text() {
-      var t = "";
-      for (var i = 0; i < el.children.length; i++) {
-        if (el.children[i].className === "huruf") {
-          t += el.children[i].textContent;
-        }
-      }
-      return t;
-    }
-
-    function rand(a, b) {
-      return a + Math.random() * (b - a);
-    }
-
-    function tick(now) {
-      if (run !== token) {
-        cleanup();
-        return;
-      }
-      if (!begin) {
-        begin = now;
-      }
-      var t = now - begin;
-      if (t >= GLITCH) {
-        cleanup();
-        done();
-        return;
-      }
-      if (t - lastStep >= STEP) {
-        lastStep = t;
-        if (!swapped && t >= SWAP_AT) {
-          swapped = true;
-          spans = letters(word);
-        }
-        if (swapped) {
-          var span = GLITCH - SWAP_AT - 70;
-          for (var i = 0; i < spans.length; i++) {
-            var ch = word.charAt(i);
-            var settleAt = SWAP_AT + ((i + 1) / spans.length) * span;
-            spans[i].textContent = ch === " " || t >= settleAt ? ch : GLYPHS.charAt((Math.random() * GLYPHS.length) | 0);
-          }
-        }
-        var k = 1 - t / GLITCH;
-        el.style.transform = "translateX(" + (rand(-2.5, 2.5) * k).toFixed(1) + "px)";
-        var shown = text();
-        for (var s = 0; s < slices.length; s++) {
-          var sl = slices[s];
-          if (sl.parentNode !== el) {
-            el.appendChild(sl);
-          }
-          sl.textContent = shown;
-          var on = Math.random() < 0.8;
-          var top = rand(5, 75);
-          var height = rand(10, 26);
-          sl.style.opacity = on ? "1" : "0";
-          sl.style.clipPath = "inset(" + top.toFixed(0) + "% -12px " + Math.max(0, 100 - top - height).toFixed(0) + "% -12px)";
-          sl.style.transform = "translateX(" + (rand(3, 9) * k * (Math.random() < 0.5 ? -1 : 1)).toFixed(1) + "px)";
-        }
-      }
-      window.requestAnimationFrame(tick);
-    }
-
-    function cleanup() {
-      el.style.transform = "";
-      for (var s = 0; s < slices.length; s++) {
-        if (slices[s].parentNode) {
-          slices[s].parentNode.removeChild(slices[s]);
-        }
-      }
-      if (spans) {
-        for (var i = 0; i < spans.length; i++) {
-          spans[i].textContent = word.charAt(i);
-        }
-      }
-    }
-
-    window.requestAnimationFrame(tick);
-  }
-
-  function start() {
-    token += 1;
-    window.clearTimeout(timer);
-    index = 0;
-
-    if (motion.matches || typeof el.animate !== "function") {
-      el.textContent = motion.matches ? "build, deploy, make it happen" : words[0];
-      if (!motion.matches) {
-        // No Web Animations: a plain swap on the same clock.
-        var run = token;
-        var plain = function () {
-          if (run !== token) {
-            return;
-          }
-          index = (index + 1) % words.length;
-          el.textContent = words[index];
-          timer = window.setTimeout(plain, hold);
-        };
-        timer = window.setTimeout(plain, hold);
-      }
+  function scene() {
+    if (!swarm) {
       return;
     }
-
-    letters(words[0]);
-    var current = token;
-    // Let the hero entrance finish before the first mark starts to fill.
-    timer = window.setTimeout(function () {
-      mark(0);
-      timer = window.setTimeout(function () {
-        swap(current);
-      }, hold);
-    }, 1100);
+    var inHero = section.getBoundingClientRect().top > window.innerHeight * 0.55;
+    swarm.show(staged && !inHero ? shown[current].visual : "emblem");
   }
 
-  if (motion.addEventListener) {
-    motion.addEventListener("change", start);
+  function track() {
+    return section.offsetHeight - stage.offsetHeight;
   }
-  start();
+
+  function goTo(at) {
+    pick(at);
+    if (!staged) {
+      return;
+    }
+    heading = at;
+    window.clearTimeout(headingTimer);
+    headingTimer = window.setTimeout(function () {
+      heading = -1;
+    }, 1200);
+    var top = section.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + (track() * (at + 0.5)) / shown.length });
+  }
+
+  function follow() {
+    if (staged) {
+      var passed = -section.getBoundingClientRect().top / track();
+      var next = Math.max(0, Math.min(shown.length - 1, Math.floor(passed * shown.length)));
+      if (heading !== -1) {
+        // Skip the products a click scrolls past.
+        step = next;
+        if (next === heading) {
+          heading = -1;
+        }
+      } else if (next !== step) {
+        step = next;
+        pick(next);
+      }
+    }
+    scene();
+  }
+
+  // Use the stage only when everything fits on it. Short or zoomed-in screens
+  // keep the plain list, where nothing can be cut off.
+  function fit() {
+    section.classList.add("panggung");
+    staged = picture.offsetHeight >= 80 && stage.scrollHeight <= stage.clientHeight + 1;
+    section.classList.toggle("panggung", staged);
+    step = -1;
+    follow();
+  }
+
+  pick(0);
+  fit();
+  var fitted = window.innerWidth + "x" + window.innerHeight;
+  window.addEventListener("resize", function () {
+    var now = window.innerWidth + "x" + window.innerHeight;
+    if (now !== fitted) {
+      fitted = now;
+      fit();
+    }
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fit);
+  }
+  window.addEventListener("scroll", follow, { passive: true });
+
+  /* Manusia / Agen ---------------------------------------------------------- */
+
+  var choices = document.querySelectorAll("#tampilan button");
+  var themeColor = document.querySelector('meta[name="theme-color"]');
+
+  function dress(forAgents) {
+    root.classList.toggle("agen", forAgents);
+    Array.prototype.forEach.call(choices, function (choice) {
+      choice.setAttribute("aria-pressed", String((choice.value === "agen") === forAgents));
+    });
+    if (themeColor) {
+      themeColor.content = window.getComputedStyle(document.body).backgroundColor;
+    }
+    if (swarm) {
+      swarm.dress(forAgents);
+    }
+    fit();
+  }
+
+  Array.prototype.forEach.call(choices, function (choice) {
+    choice.addEventListener("click", function () {
+      var forAgents = choice.value === "agen";
+      if (root.classList.contains("agen") === forAgents) {
+        return;
+      }
+      if (typeof document.startViewTransition !== "function" || calm.matches) {
+        dress(forAgents);
+        return;
+      }
+      // The other colour opens as a circle from the button.
+      var b = choice.getBoundingClientRect();
+      var cx = b.left + b.width / 2;
+      var cy = b.top + b.height / 2;
+      var reach = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+      var at = "px at " + cx + "px " + cy + "px)";
+      document
+        .startViewTransition(function () {
+          dress(forAgents);
+        })
+        .ready.then(function () {
+          root.animate(
+            { clipPath: ["circle(0" + at, "circle(" + reach + at] },
+            { duration: 760, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" }
+          );
+        })
+        .catch(function () {});
+    });
+  });
+  if (swarm) {
+    swarm.dress(false);
+  }
+
+  /* Three taps on the emblem wake the fish it is named for. -------------- */
+
+  var taps = 0;
+  var tapTimer = 0;
+  var fishTimer = 0;
+
+  document.getElementById("lambang").addEventListener("click", function () {
+    taps += 1;
+    window.clearTimeout(tapTimer);
+    tapTimer = window.setTimeout(function () {
+      taps = 0;
+    }, 700);
+    if (taps === 3 && swarm) {
+      taps = 0;
+      swarm.wake(true);
+      window.clearTimeout(fishTimer);
+      fishTimer = window.setTimeout(function () {
+        swarm.wake(false);
+      }, 15000);
+    }
+  });
+
+  /* Copy ------------------------------------------------------------------ */
+
+  var status = document.getElementById("kabar");
+
+  function report(button, text, spoken) {
+    if (!button.dataset.asal) {
+      button.dataset.asal = button.textContent;
+      button.style.minWidth = button.offsetWidth + "px";
+    }
+    button.textContent = text;
+    if (status) {
+      status.textContent = spoken;
+    }
+    window.clearTimeout(Number(button.dataset.jeda));
+    button.dataset.jeda = String(
+      window.setTimeout(function () {
+        button.textContent = button.dataset.asal;
+        if (status) {
+          status.textContent = "";
+        }
+      }, 1800)
+    );
+  }
+
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest ? event.target.closest("[data-salin]") : null;
+    if (!button) {
+      return;
+    }
+    var write = navigator.clipboard ? navigator.clipboard.writeText(button.dataset.salin) : Promise.reject();
+    write.then(
+      function () {
+        report(button, "Tersalin", "Tersalin ke papan klip.");
+      },
+      function () {
+        report(button, "Gagal", "Browser menolak menyalin.");
+      }
+    );
+  });
 })();

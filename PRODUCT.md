@@ -16,7 +16,7 @@ People arriving at codewizard.id to find which apps the studio makes and where e
 
 ## Product Purpose
 
-Codewizard is a small product studio and the home of several apps. This site is the umbrella landing page at the apex domain codewizard.id. Products live on their own subdomain, `<product>.codewizard.id`, except zchat, which links to its GitHub repository. Success means a visitor understands the studio, can open each product, and a maintainer can add the next product from one data list.
+Codewizard is a small AI studio that makes software for people and for AI agents, and the home of several apps. This site is the umbrella landing page at the apex domain codewizard.id. Products live on their own subdomain, `<product>.codewizard.id`, except zchat, which links to its GitHub repository. Success means a visitor understands the studio, can open each product, and a maintainer can add the next product from one data list.
 
 ## Positioning
 
@@ -31,9 +31,11 @@ Visitors open the apex domain in a browser, on a phone or a laptop, often in ord
 - Bahasa Indonesia is the page language. An English toggle was optional and is skipped so the page stays uncluttered.
 - Products render from one list (`products.js`). A no-JS fallback repeats those same entries in the HTML.
 - The first product is Chartwizard: an open-source Windows desktop app for charting, pattern scanning, screening, and sector analysis of IDX/BEI stocks, with a Pro Research add-on for backtesting. Pro is sold via Lynk; the owner asked (2026-10-29) to keep plan and prices off this page, so the card shows platform and market only. The card links to https://chart.codewizard.id.
-- The second product is Running Trade Radar: a Chrome extension that reads Stockbit's Running Trade in the visitor's own tab and flags notable tape activity, with session recording and replay. Added 2026-12-01 at the owner's request. The card says it is not affiliated with Stockbit, shows platform and market only, and links to https://traderadar.codewizard.id. Its row opens with a moving tape band (`radar.js`), added 2026-12-01 at the owner's request.
-- The third product is zchat: an open-source (MIT) terminal chat app where anyone can host a room. Added 2026-12-23 at the owner's request. It has no subdomain, so the card links to https://github.com/anggakawa/zchat. It shows platform and license, and its row has no moving band.
-- The live list is Chartwizard, Running Trade Radar, then zchat. A `segera` status still renders a row without a link if one is added later. There is no coming-soon slot on the page right now.
+- The second product is Running Trade Radar: a Chrome extension that reads Stockbit's Running Trade in the visitor's own tab and flags notable tape activity, with session recording and replay. Added 2026-12-01 at the owner's request. The card says it is not affiliated with Stockbit, shows platform and market only, and links to https://traderadar.codewizard.id. Its picture is a running trading-floor ticker with invented codes and prices, changed 2026-12-28 at the owner's request.
+- The third product is zchat: an open-source (MIT) terminal chat app where anyone can host a room. Added 2026-12-23 at the owner's request. It has no subdomain, so the card links to https://github.com/anggakawa/zchat. It shows platform and license.
+- The fourth product is Brain: shared graph memory for AI agents over MCP, in open beta. Added 2026-12-28 at the owner's request. The card shows platform and status, leaves plan limits and price to the product's own site, and links to https://brain.codewizard.id.
+- Each product has a sentence for agents, shown in the Agen view: Chartwizard, zchat, and Brain connect over MCP; Running Trade Radar has no agent feature and says so. Checked against each product on 2026-12-28.
+- The live list is Chartwizard, Running Trade Radar, zchat, then Brain. A `segera` status still renders a product without a link if one is added later. There is no coming-soon slot on the page right now.
 - `CNAME` contains exactly `codewizard.id`. A designed `404.html` is required.
 - Do not change anything related to chart.codewizard.id or the repository anggakawa/chartwizard-releases. Do not invent customers, testimonials, benchmarks, or features beyond the brief.
 - No contact section for now. The footer is the copyright line only.
@@ -42,24 +44,28 @@ Visitors open the apex domain in a browser, on a phone or a laptop, often in ord
 ## Brand Commitments
 
 - The name is Codewizard, one word. Do not restyle it as “Code Wizard” or reuse names, logos, or taglines from codewizard.com or codewiz.com.
-- Visual direction, revised by the owner: almost-white paper (lightened from gray on 2026-10-29), a soft black wireframe globe with a little blur and pixel dust, then the product list. The hero line is “A small studio where we…” with build, deploy, and make it happen swapping one at a time. Black, white, and gray only. No contact section yet. Recorded in `DESIGN.md` and `styles.css`.
-- Proper title, description, robots meta, and Open Graph/Twitter tags. JSON-LD describes Codewizard, the website, and all three products; `robots.txt`, `sitemap.xml`, and `llms.txt` keep the site discoverable. A simple original favicon.
+- Visual direction, chosen by the owner on 2026-12-28: turmeric and aubergine (“Kunyit”), an Manusia / Agen switch that swaps the two, and one particle swarm that is the emblem in the hero and a picture for each product below. The hero line is “Manusia dan AI, satu gelombang.” It replaces the earlier monochrome page with the wireframe globe. No contact section yet. Recorded in `DESIGN.md` and `styles.css`.
+- Proper title, description, robots meta, and Open Graph/Twitter tags. JSON-LD describes Codewizard, the website, and all four products; `robots.txt`, `sitemap.xml`, and `llms.txt` keep the site discoverable. A simple original favicon.
 - Footer: copyright Codewizard only, until a contact block is requested.
 - The visual system is recorded in `DESIGN.md` and applied through custom properties in `styles.css`. Normative values live in those two files and must stay in step.
 
 ## Design System
 
-Monochrome. Paper field, soft black globe. Tokens are CSS custom properties.
+Two colours, one typeface, square corners, one swarm. Tokens are CSS custom properties; what each is for is in `DESIGN.md`.
 
-Color: `--color-paper`, `--color-ink`, `--color-secondary`, `--color-rule`, `--color-hover`, `--color-select`, `--color-dust`. No hue token. Paper is the field. The sphere and the dust are soft black.
+Color: `--color-kunyit` and `--color-terung` are the two source colours. `--color-paper` and `--color-ink` point at them and swap in the Agen view. `--color-secondary`, `--color-idle`, and `--color-rule` are mixed from paper and ink.
 
-Type: `--font-sans` (Instrument Sans), `--font-size-display`, `--font-size-headline`, `--font-size-title`, `--font-size-lead`, `--font-size-phrase`, `--font-size-body`, `--font-size-nav`, `--font-size-label`, `--font-size-mark`, `--font-weight-regular`, `--font-weight-semibold`, `--line-height-display`, `--line-height-title`, `--line-height-lead`, `--line-height-body`, `--letter-spacing-display`, `--letter-spacing-title`, `--letter-spacing-lead`, `--letter-spacing-action`.
+Type: `--font-sans` (Instrument Sans), `--font-size-display`, `--font-size-headline`, `--font-size-title`, `--font-size-lead`, `--font-size-body`, `--font-size-nav`, `--font-size-label`, `--font-size-mark`, `--font-weight-regular`, `--font-weight-semibold`, `--line-height-display`, `--line-height-title`, `--line-height-lead`, `--line-height-body`, `--letter-spacing-display`, `--letter-spacing-mark`, `--letter-spacing-lead`, `--letter-spacing-action`.
 
-Spacing: `--space-1` through `--space-10`, plus `--space-sheet-x` and `--space-section`.
+Spacing: `--space-1` through `--space-10`, plus `--space-sheet-x`, `--space-gutter`, and `--space-section`. Roles built on them: `--space-text`, `--space-action`, `--space-pair`, `--space-stage`, `--space-column`, `--space-row`.
+
+Size: `--size-sheet`, `--size-measure`, `--size-header`, `--size-tap`, `--size-button`, `--size-hairline`.
+
+Border: `--border-hairline`, `--border-control`, `--border-focus`.
 
 Radius: `--radius-none` is `0`.
 
-Motion: `--ease-arrive`, `--ease-leave`, `--ease-swap`, `--duration-feedback` (150ms), `--duration-state` (180ms), `--duration-wash`, `--duration-wipe`, `--duration-entrance`, `--duration-reveal`. One load entrance for the hero and one scroll reveal for the list; details in `DESIGN.md`. The globe and the pixel dust in `globe.js` share one loop. It pauses when the tab is hidden or the canvas is off-screen, caps device pixel ratio, and draws one still frame for `prefers-reduced-motion`. The hero phrase in `site.js` swaps with opacity and transform; reduced motion shows the three phrases as one still line. The first phrase is in the HTML. Link hovers may shift 3px; reduced motion drops that shift and keeps opacity changes.
+Motion: `--ease-arrive`, `--ease-swap`, `--shift-nudge`, `--opacity-pressed`, `--duration-feedback` (150ms), `--duration-nudge` (300ms), `--duration-settle` (500ms), `--duration-wipe` (560ms).
 
 ## Evidence on Hand
 

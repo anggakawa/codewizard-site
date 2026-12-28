@@ -1,9 +1,11 @@
 /* Daftar produk Codewizard.
-   Tambah objek di array ini, lalu salin kartu yang sama ke index.html
+   Tambah objek di array ini, lalu salin artikel yang sama ke index.html
    supaya halaman tetap utuh tanpa JavaScript.
-   status "segera" menggambar baris tanpa tautan, bila suatu saat ada slot kosong.
-   visual "chart" menambah grafik lilin bergerak di atas baris (chart.js).
-   visual "tape" menambah pita transaksi bergerak di atas baris (radar.js). */
+   status "segera" menggambar produk tanpa tautan, bila suatu saat ada slot kosong.
+   agent.text tampil di mode Agen; agent.command menambah perintah yang bisa disalin.
+   visual memilih gambar partikel di swarm.js: "chart" (lilin), "tape" (papan
+   ticker), "chat" (dua terminal), "graph" (graf memori). Tanpa visual,
+   partikelnya membentuk lambang Codewizard. */
 window.CODEWIZARD_PRODUCTS = [
   {
     name: "Chartwizard",
@@ -14,6 +16,9 @@ window.CODEWIZARD_PRODUCTS = [
       { label: "Platform", value: "Windows" },
       { label: "Pasar", value: "IDX/BEI" },
     ],
+    agent: {
+      text: "Lewat MCP, agen membaca chart, pola, dan hasil scanner Anda. Nyalakan di Settings, bagian AI agents (MCP).",
+    },
     visual: "chart",
     href: "https://chart.codewizard.id",
     cta: "Buka Chartwizard",
@@ -28,6 +33,9 @@ window.CODEWIZARD_PRODUCTS = [
       { label: "Platform", value: "Chrome" },
       { label: "Pasar", value: "IDX/BEI" },
     ],
+    agent: {
+      text: "Belum ada fitur untuk agen. Produk ini dipakai langsung di Chrome.",
+    },
     visual: "tape",
     href: "https://traderadar.codewizard.id",
     cta: "Buka Running Trade Radar",
@@ -42,8 +50,31 @@ window.CODEWIZARD_PRODUCTS = [
       { label: "Platform", value: "Terminal, Node.js 22+" },
       { label: "Lisensi", value: "MIT" },
     ],
+    agent: {
+      text: "Lewat MCP, agen bisa masuk room dan ikut mengobrol.",
+      command: "claude mcp add zchat -- npx -y zchat-cli mcp",
+    },
+    visual: "chat",
     href: "https://github.com/anggakawa/zchat",
     cta: "Buka zchat di GitHub",
     domain: "github.com/anggakawa/zchat",
+  },
+  {
+    name: "Brain",
+    status: "tersedia",
+    summary:
+      "Memori bersama untuk agen AI, terhubung lewat MCP. Claude Code, Codex, Cursor, dan Hermes membaca dan menulis keputusan, fakta, catatan, dan sumber yang sama di setiap proyek, jadi Anda tidak perlu mengulang konteks di setiap chat baru.",
+    specs: [
+      { label: "Platform", value: "Web dan MCP" },
+      { label: "Status", value: "Beta terbuka" },
+    ],
+    agent: {
+      text: "Agen membaca dan menulis memori proyek yang sama. Di Claude Code, jalankan sekali:",
+      command: "claude mcp add --scope user --transport http brain https://brain.codewizard.id/mcp",
+    },
+    visual: "graph",
+    href: "https://brain.codewizard.id",
+    cta: "Buka Brain",
+    domain: "brain.codewizard.id",
   },
 ];

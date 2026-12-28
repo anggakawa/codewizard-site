@@ -7,20 +7,20 @@ related_targets: []
 
 # Landing page
 
-Mode: Persuade. Audience: someone opening codewizard.id to see which apps the studio ships and where they live. Action: open Chartwizard. Proof: the real subdomain, Windows and IDX/BEI. Constraint: monochrome, professional, a restrained spherical network in the hero, Bahasa Indonesia, static files.
+Mode: Persuade. Audience: someone opening codewizard.id to see what the studio makes, and the agent they work with. Action: open a product, or copy a prompt or command for an agent. Proof: four real products, three of them usable by agents over MCP. Constraint: two colours, Bahasa Indonesia, static files.
 
 ## Direction contract
 
-THESIS: A night hero carries the studio name beside a slow wireframe globe. The product list is a separate paper section under it. Refuses a bare text sheet and a colored tech glow.
+Chosen by the owner on 2026-12-28 from live previews: the hero of direction A, the product screen of direction C, in Kunyit.
 
-OWN-WORLD: Black, white, and gray only. Instrument Sans. Square corners. The globe is points on a sphere with short links, depth shown by size and opacity. No chromatic accent.
+THESIS: An AI studio shown by a page that serves two readers. Refuses a badge, a glow, or a claim without a product behind it.
 
-STORY: The visitor sees Codewizard, then scrolls to Chartwizard and opens chart.codewizard.id. There is no contact block and no coming-soon row on the live list.
+OWN-WORLD: Turmeric and aubergine, Instrument Sans, square corners, Sasirangan waves.
 
-FIRST VIEWPORT: Full-height night field. Wordmark and “Produk” along the top. “Codewizard”, one sentence, and “Lihat produk” on the left. The globe fills the right on desktop and the top of the hero on a phone, clear of the type.
+STORY: The emblem breaks apart on scroll and becomes each product in turn. Manusia / Agen turns the page over and changes what it says.
 
-FORM: Owner revision of the earlier imprint. The globe is the focal object. Seed from the original roll is retired for this surface.
+FIRST VIEWPORT: “Manusia dan AI, satu gelombang.” on the left, the emblem on the right, “Salin untuk agen Anda” and “Lihat produk” under the words. On a phone the emblem is above the words.
 
-SIGNATURE: The globe turns slowly, pauses when hidden, and holds a still frame when reduced motion is requested.
+FORM: One hero screen, one product stage, one footer line.
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+SIGNATURE: The swarm. It pauses when hidden, and stands still when reduced motion is requested.

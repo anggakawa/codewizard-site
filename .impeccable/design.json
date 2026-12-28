@@ -1,156 +1,261 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-29T06:20:00Z",
+  "generatedAt": "2026-12-28T00:00:00Z",
   "title": "Design System: Codewizard",
   "extensions": {
     "colorMeta": {
-      "paper": {
-        "role": "neutral",
-        "displayName": "Paper",
-        "canonical": "#fcfcfb",
-        "tonalRamp": ["#1a1a1a", "#2a2a2a", "#4a4a4a", "#6a6a6a", "#8f8f8f", "#b5b5b5", "#e6e6e4", "#fcfcfb"]
+      "kunyit": {
+        "role": "primary",
+        "displayName": "Kunyit",
+        "canonical": "#f5b700",
+        "tonalRamp": [
+          "#2a0f33",
+          "#4f2d2a",
+          "#774f20",
+          "#9a6c17",
+          "#b8850f",
+          "#d09909",
+          "#e4aa04",
+          "#f5b700"
+        ]
       },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#1a1a1a",
-        "tonalRamp": ["#1a1a1a", "#2a2a2a", "#404040", "#5c5c5c", "#7a7a7a", "#a3a3a3", "#d0d0d0", "#fcfcfb"]
+      "terung": {
+        "role": "primary",
+        "displayName": "Terung",
+        "canonical": "#2a0f33",
+        "tonalRamp": [
+          "#2a0f33",
+          "#4f2d2a",
+          "#774f20",
+          "#9a6c17",
+          "#b8850f",
+          "#d09909",
+          "#e4aa04",
+          "#f5b700"
+        ]
       },
-      "caption": {
+      "secondary": {
         "role": "neutral",
-        "displayName": "Caption",
-        "canonical": "#4a4a4a",
-        "tonalRamp": ["#1a1a1a", "#2a2a2a", "#4a4a4a", "#5e5e5e", "#7a7a7a", "#a3a3a3", "#d0d0d0", "#fcfcfb"]
+        "displayName": "Secondary",
+        "canonical": "#4f2d2a",
+        "tonalRamp": [
+          "#2a0f33",
+          "#4f2d2a",
+          "#774f20",
+          "#9a6c17",
+          "#b8850f",
+          "#d09909",
+          "#e4aa04",
+          "#f5b700"
+        ]
       },
-      "dust": {
+      "idle": {
         "role": "neutral",
-        "displayName": "Dust",
-        "canonical": "#2a2a2a",
-        "tonalRamp": ["#1a1a1a", "#2a2a2a", "#404040", "#5c5c5c", "#7a7a7a", "#a3a3a3", "#d0d0d0", "#fcfcfb"]
+        "displayName": "Idle",
+        "canonical": "#774f20",
+        "tonalRamp": [
+          "#2a0f33",
+          "#4f2d2a",
+          "#774f20",
+          "#9a6c17",
+          "#b8850f",
+          "#d09909",
+          "#e4aa04",
+          "#f5b700"
+        ]
       },
-      "hairline": {
+      "rule": {
         "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "#e6e6e4",
-        "tonalRamp": ["#1a1a1a", "#2a2a2a", "#4a4a4a", "#6a6a6a", "#8f8f8f", "#b5b5b5", "#e6e6e4", "#fcfcfb"]
-      },
-      "row-wash": {
-        "role": "neutral",
-        "displayName": "Row wash",
-        "canonical": "#f3f3f1",
-        "tonalRamp": ["#1a1a1a", "#2a2a2a", "#4a4a4a", "#6a6a6a", "#8f8f8f", "#bdbdbd", "#f3f3f1", "#fcfcfb"]
+        "displayName": "Rule",
+        "canonical": "#b8850f",
+        "tonalRamp": [
+          "#2a0f33",
+          "#4f2d2a",
+          "#774f20",
+          "#9a6c17",
+          "#b8850f",
+          "#d09909",
+          "#e4aa04",
+          "#f5b700"
+        ]
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "The studio name in the hero." },
-      "headline": { "displayName": "Headline", "purpose": "The 404 title." },
-      "title": { "displayName": "Title", "purpose": "A product name." },
-      "body": { "displayName": "Body", "purpose": "Descriptions." },
-      "label": { "displayName": "Label", "purpose": "Spec labels, domains, and the footer." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero sentence."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The 404 title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "A product name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Spec labels, domains, and the footer."
+      }
     },
     "shadows": [],
     "motion": [
       {
         "name": "ease-arrive",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Link nudge. The globe uses a constant slow spin instead."
+        "purpose": "Link nudge and the product index."
+      },
+      {
+        "name": "ease-swap",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "The underline redraw and the circle that opens the other colour."
       },
       {
         "name": "duration-feedback",
         "value": "150ms",
-        "purpose": "Hover and press on links."
+        "purpose": "Press."
       },
       {
-        "name": "globe-spin",
-        "value": "0.18 rad/s",
-        "purpose": "A visible slow rotation of the hero sphere. Stops when hidden, off-screen, or reduced motion. Pixel dust shares the same loop."
+        "name": "duration-nudge",
+        "value": "300ms",
+        "purpose": "Link shift and name colour."
+      },
+      {
+        "name": "duration-settle",
+        "value": "500ms",
+        "purpose": "The current name moving into place."
+      },
+      {
+        "name": "duration-wipe",
+        "value": "560ms",
+        "purpose": "The underline redraw."
+      },
+      {
+        "name": "swarm",
+        "value": "spring 28 to 64, damping 8.5",
+        "purpose": "Particles gathering into a picture. Stops when hidden or off screen; reduced motion draws it in place."
       }
     ],
     "breakpoints": [
-      { "name": "sheet", "value": "720px" }
+      {
+        "name": "sheet",
+        "value": "720px"
+      }
     ]
   },
   "components": [
+    {
+      "name": "Filled button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Copies a prompt for the visitor's agent. One per page.",
+      "html": "<button class=\"ds-button\" type=\"button\">Salin untuk agen Anda</button>",
+      "css": ".ds-button { min-height: var(--size-button, 3.25rem); padding: 0 1.5rem; border: 0; border-radius: 0; background: var(--color-ink, #2a0f33); color: var(--color-paper, #f5b700); font-family: var(--font-sans, 'Instrument Sans', sans-serif); font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.02em; cursor: pointer; } .ds-button:active { opacity: 0.65; } .ds-button:focus-visible { outline: 2px solid var(--color-ink, #2a0f33); outline-offset: 3px; }"
+    },
+    {
+      "name": "Switch",
+      "kind": "input",
+      "refersTo": "switch",
+      "description": "Manusia / Agen. Swaps paper and ink and shows the words for that reader.",
+      "html": "<div class=\"ds-switch\" role=\"group\" aria-label=\"Tampilkan untuk\"><button type=\"button\" aria-pressed=\"true\">Manusia</button><button type=\"button\" aria-pressed=\"false\">Agen</button></div>",
+      "css": ".ds-switch { display: inline-flex; border: 1px solid var(--color-ink, #2a0f33); } .ds-switch button { min-height: var(--size-tap, 2.75rem); padding: 0 1rem; border: 0; border-radius: 0; background: none; color: var(--color-ink, #2a0f33); font-family: var(--font-sans, 'Instrument Sans', sans-serif); font-size: 0.9375rem; cursor: pointer; } .ds-switch button[aria-pressed=\"true\"] { background: var(--color-ink, #2a0f33); color: var(--color-paper, #f5b700); } .ds-switch button:focus-visible { outline: 2px solid var(--color-ink, #2a0f33); outline-offset: 3px; }"
+    },
     {
       "name": "Hero link",
       "kind": "button",
       "refersTo": "hero-link",
       "description": "Scrolls from the hero to the product list.",
-      "html": "<a class=\"ds-hero-link\" href=\"#daftar\">Lihat produk</a>",
-      "css": ".ds-hero-link { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--color-ink, #1a1a1a); font-family: var(--font-sans, 'Instrument Sans', sans-serif); font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid currentColor; border-radius: 0; transition: opacity 150ms linear, transform 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-hero-link:hover, .ds-hero-link:focus-visible { transform: translateX(3px); } .ds-hero-link:active { opacity: 0.65; } .ds-hero-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-hero-link:hover, .ds-hero-link:focus-visible, .ds-hero-link:active { transform: none; } }"
+      "html": "<a class=\"ds-hero-link\" href=\"#daftar\"><span class=\"ds-hero-link-action\">Lihat produk</span></a>",
+      "css": ".ds-hero-link { display: inline-flex; align-items: center; min-height: var(--size-tap, 2.75rem); color: var(--color-ink, #2a0f33); font-family: var(--font-sans, 'Instrument Sans', sans-serif); text-decoration: none; } .ds-hero-link-action { display: inline-block; padding-bottom: 1px; font-weight: 600; letter-spacing: -0.02em; background: linear-gradient(currentColor, currentColor) 0 100% / 100% var(--size-hairline, 1px) no-repeat; transition: transform var(--duration-nudge, 300ms) cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms linear; } .ds-hero-link:hover .ds-hero-link-action, .ds-hero-link:focus-visible .ds-hero-link-action { transform: translateX(var(--shift-nudge, 3px)); } .ds-hero-link:active .ds-hero-link-action { transform: translateX(1px); opacity: var(--opacity-pressed, 0.65); } .ds-hero-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-hero-link:hover .ds-hero-link-action, .ds-hero-link:focus-visible .ds-hero-link-action, .ds-hero-link:active .ds-hero-link-action { transform: none; } }"
     },
     {
       "name": "Visit link",
       "kind": "button",
       "refersTo": "visit-link",
-      "description": "Opens the product on its own subdomain.",
+      "description": "Opens the product. Only the action is underlined.",
       "html": "<a class=\"ds-visit\" href=\"https://chart.codewizard.id\"><span class=\"ds-visit-action\">Buka Chartwizard</span><span class=\"ds-visit-domain\">chart.codewizard.id</span></a>",
-      "css": ".ds-visit { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; min-height: 2.75rem; color: var(--color-ink, #141414); font-family: var(--font-sans, 'Instrument Sans', sans-serif); text-decoration: none; } .ds-visit-action { display: inline-block; font-weight: 600; letter-spacing: -0.02em; border-bottom: 1px solid currentColor; transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms linear; } .ds-visit:hover .ds-visit-action, .ds-visit:focus-visible .ds-visit-action { transform: translateX(3px); } .ds-visit:active .ds-visit-action { transform: translateX(1px); opacity: 0.65; } .ds-visit-domain { color: var(--color-secondary, #454545); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 0.22em; } .ds-visit:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-visit:hover .ds-visit-action, .ds-visit:focus-visible .ds-visit-action, .ds-visit:active .ds-visit-action { transform: none; } }"
+      "css": ".ds-visit { display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--space-1, 0.25rem); min-height: var(--size-tap, 2.75rem); color: var(--color-ink, #2a0f33); font-family: var(--font-sans, 'Instrument Sans', sans-serif); text-decoration: none; } .ds-visit-action { display: inline-block; padding-bottom: 1px; font-weight: 600; letter-spacing: -0.02em; background: linear-gradient(currentColor, currentColor) 0 100% / 100% var(--size-hairline, 1px) no-repeat; transition: transform var(--duration-nudge, 300ms) cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms linear; } .ds-visit:hover .ds-visit-action, .ds-visit:focus-visible .ds-visit-action { transform: translateX(var(--shift-nudge, 3px)); } .ds-visit:active .ds-visit-action { transform: translateX(1px); opacity: var(--opacity-pressed, 0.65); } .ds-visit:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-visit:hover .ds-visit-action, .ds-visit:focus-visible .ds-visit-action, .ds-visit:active .ds-visit-action { transform: none; } } .ds-visit-domain { color: var(--color-secondary, #4f2d2a); font-size: 0.875rem; }"
     },
     {
-      "name": "Product row",
-      "kind": "card",
-      "refersTo": "product-row",
-      "description": "One published app: name, summary, and specs.",
-      "html": "<article class=\"ds-row\"><h2>Chartwizard</h2><p>Aplikasi desktop untuk membuat grafik dan menyaring saham di Bursa Efek Indonesia (IDX/BEI).</p></article>",
-      "css": ".ds-row { background: var(--color-paper, #f6f6f6); color: var(--color-ink, #141414); border-top: 1px solid var(--color-rule, #e3e3e3); border-radius: 0; padding: 2.5rem 0; font-family: var(--font-sans, 'Instrument Sans', sans-serif); transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-row:hover { background: var(--color-hover, #ececec); } .ds-row h2 { margin: 0 0 0.75rem; font-size: 1.8rem; font-weight: 600; letter-spacing: -0.03em; } .ds-row p { margin: 0; max-width: 38em; line-height: 1.55; }"
-    },
-    {
-      "name": "Navigation",
+      "name": "Product index",
       "kind": "nav",
-      "refersTo": "nav-link",
-      "description": "Wordmark and a single link to the product list.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Utama\"><a href=\"#daftar\">Produk</a></nav>",
-      "css": ".ds-nav { font-family: var(--font-sans, 'Instrument Sans', sans-serif); } .ds-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 0.25rem; color: var(--color-ink, #1a1a1a); text-decoration: none; font-size: 0.9375rem; border-radius: 0; transition: opacity 150ms linear; } .ds-nav a:hover { text-decoration: underline; text-underline-offset: 0.22em; } .ds-nav a:active { opacity: 0.6; } .ds-nav a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }"
+      "refersTo": "index-name",
+      "description": "Product names as buttons. The one showing is ink, the others idle.",
+      "html": "<ul class=\"ds-index\"><li><button type=\"button\" aria-current=\"true\">Chartwizard</button></li><li><button type=\"button\">Running Trade Radar</button></li><li><button type=\"button\">zchat</button></li><li><button type=\"button\">Brain</button></li></ul>",
+      "css": ".ds-index { margin: 0; padding: 0; list-style: none; } .ds-index button { display: block; padding: 0; border: 0; background: none; color: var(--color-idle, #774f20); font-family: var(--font-sans, 'Instrument Sans', sans-serif); font-size: clamp(2.4rem, 5vw, 5.2rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1.08; white-space: nowrap; cursor: pointer; transition: color 300ms linear, translate 500ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-index button[aria-current] { color: var(--color-ink, #2a0f33); translate: 0.12em 0; } .ds-index button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }"
     },
     {
-      "name": "Specification list",
-      "kind": "custom",
-      "refersTo": "product-row",
-      "description": "Platform and market beside the product name.",
-      "html": "<dl class=\"ds-specs\"><div><dt>Platform</dt><dd>Windows</dd></div><div><dt>Pasar</dt><dd>IDX/BEI</dd></div></dl>",
-      "css": ".ds-specs { margin: 0; font-family: var(--font-sans, 'Instrument Sans', sans-serif); color: var(--color-ink, #141414); } .ds-specs div { display: grid; grid-template-columns: 5.8rem minmax(0, 1fr); gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--color-rule, #e3e3e3); } .ds-specs dt { color: var(--color-secondary, #454545); font-size: 0.875rem; } .ds-specs dd { margin: 0; font-variant-numeric: tabular-nums; }"
+      "name": "Command",
+      "kind": "other",
+      "refersTo": "command",
+      "description": "A command to copy, in the agent view.",
+      "html": "<div class=\"ds-command\"><code>claude mcp add zchat -- npx -y zchat-cli mcp</code><button type=\"button\">Salin</button></div>",
+      "css": ".ds-command { display: flex; max-width: 34em; border: 1px solid var(--color-rule, #b8850f); color: var(--color-ink, #2a0f33); font-family: var(--font-sans, 'Instrument Sans', sans-serif); font-size: 0.9375rem; } .ds-command code { flex: 1; min-width: 0; padding: 0.75rem 1rem; font-family: inherit; overflow-wrap: anywhere; } .ds-command button { min-height: 2.75rem; padding: 0 1rem; border: 0; border-left: 1px solid var(--color-rule, #b8850f); background: none; color: inherit; font: inherit; cursor: pointer; } .ds-command button:active { opacity: 0.65; } .ds-command button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Quiet Globe",
-    "overview": "The first screen is almost-white paper. Codewizard’s name sits in soft black on the left, then a sentence and a phrase that swaps: build, deploy, make it happen. On the right, a sphere of points and short links turns, drawn in the same soft black and blurred slightly. Pixel dust drifts through the hero.\n\nThe product list continues on the same paper. Chartwizard is the entry that is actually published. The footer is one copyright line. There is no contact block yet.\n\nThe palette is paper, ink, and gray. Corners stay square. Instrument Sans does every job.",
+    "northStar": "One swarm, two readers",
+    "overview": "Codewizard makes software for people and for AI agents, and the page shows it instead of claiming it. A switch in the header, Manusia / Agen, swaps turmeric paper and aubergine ink, turns the emblem's waves from smooth to stepped, and says how an agent connects to each product.\n\nOne set of particles draws every picture: the emblem in the hero, then candles, a trading-floor ticker, two terminals, and a memory graph.",
     "keyCharacteristics": [
-      "A full-viewport paper hero, then the product list on the same field",
-      "One soft-black wireframe globe, slightly blurred, paused off-screen and when the tab is hidden",
-      "Pixel dust in the hero, sparser over the type",
-      "One swapping phrase, with the first word in the HTML",
-      "No chromatic accent",
-      "Square corners, hairline rules, one type family",
-      "Bahasa Indonesia for the product list; the hero line is English"
+      "Two colours, named after what they look like: kunyit (turmeric) and terung (aubergine)",
+      "One swarm, one canvas, one picture at a time",
+      "Very large type, one family, two weights",
+      "Square corners, no shadows, no gradients",
+      "One screen for all products, changed by scrolling, pointing, tapping, or the keyboard",
+      "Bahasa Indonesia throughout"
     ],
     "rules": [
       {
-        "name": "The Monochrome Rule",
-        "body": "Do not introduce a hue. Gray is the only secondary tone. A link is underlined, not recolored.",
+        "name": "The Two Colour Rule",
+        "body": "Kunyit and terung, and mixes of the two. A third hue needs the owner's decision.",
+        "section": "colors"
+      },
+      {
+        "name": "The Swap Rule",
+        "body": "The agent view swaps paper and ink. It never gets colours of its own.",
         "section": "colors"
       },
       {
         "name": "The One Face Rule",
-        "body": "Do not add a serif or a monospace costume.",
+        "body": "No serif, and no monospace, not even for a command.",
         "section": "typography"
       },
       {
-        "name": "The Flat Row Rule",
-        "body": "Hover washes the row. It does not raise it.",
-        "section": "elevation"
+        "name": "The Closer Together Rule",
+        "body": "Things that belong together sit closer than things that don't.",
+        "section": "layout"
+      },
+      {
+        "name": "The Even Ends Rule",
+        "body": "The plain list starts and ends with `--space-section`. The last row's own padding counts toward it.",
+        "section": "layout"
+      },
+      {
+        "name": "The Edge Rule",
+        "body": "The footer line crosses the full window. Lines inside the content are only as wide as the content.",
+        "section": "borders"
+      },
+      {
+        "name": "The One Underline Rule",
+        "body": "One link, one underline.",
+        "section": "components"
       }
     ],
     "dos": [
-      "Do add a product in `products.js` and mirror the article in `index.html`.",
-      "Do keep the globe monochrome, slow, and out of the product list.",
-      "Do keep hero type off the sphere, especially on a phone.",
-      "Do leave the footer as a copyright line until a contact block is asked for."
+      "Do add a product in `products.js` and mirror the article in `index.html`, agent sentence included.",
+      "Do check any agent claim or command against the product before writing it.",
+      "Do use a spacing role for a gap, and add a role before typing a raw value twice.",
+      "Do check both views, Manusia and Agen, for every change."
     ],
     "donts": [
-      "Don't add a colored accent, a gradient fill, or a glow on the globe.",
-      "Don't put a second field color behind the product list.",
-      "Don't hide the hero sentence behind the animation or behind a failed script.",
+      "Don't add a third colour, a gradient, a glow, or a shadow.",
+      "Don't add a second canvas or a second moving picture beside the swarm.",
+      "Don't put body text in the idle colour.",
+      "Don't hide words behind the animation or behind a failed script.",
       "Don't invent products, prices, or screenshots.",
       "Don't imply this studio is CODE WIZARD INC or Code Wiz."
     ]
